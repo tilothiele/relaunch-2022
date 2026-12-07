@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_sections_hero_medias",
+  "info": {
+    "displayName": "Hero Media",
+    "description": "Full-bleed hero video or image"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "subline": {
+      "type": "text"
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "posterUrl": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.link"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "plain"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "next_meetings",
+  "info": {
+    "singularName": "next-meeting",
+    "pluralName": "next-meetings",
+    "displayName": "Next Meeting",
+    "description": "Next clubabend info"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "date": {
+      "type": "datetime"
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

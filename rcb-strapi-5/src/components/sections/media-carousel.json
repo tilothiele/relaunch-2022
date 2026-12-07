@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_media_carousels",
+  "info": {
+    "displayName": "Media Carousel",
+    "description": "Carousel of title/text/image slides"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.carousel-slide"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-a"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}

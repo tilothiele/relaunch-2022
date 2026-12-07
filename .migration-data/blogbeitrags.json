@@ -1,0 +1,146 @@
+[
+  {
+    "_id": "6367e1a58d5270669022100b",
+    "Beitragsbild": {
+      "_id": "6367df6e8d5270669022100a",
+      "name": "20221106_171517.jpg",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "20221106_171517_6d6410e178",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "size": 736.85,
+      "width": 4032,
+      "height": 2268,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1667751785/20221106_171517_6d6410e178.jpg",
+      "provider_metadata": {
+        "public_id": "20221106_171517_6d6410e178",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_20221106_171517.jpg",
+          "hash": "thumbnail_20221106_171517_6d6410e178",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "width": 245,
+          "height": 138,
+          "size": 7.91,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1667751786/thumbnail_20221106_171517_6d6410e178.jpg",
+          "provider_metadata": {
+            "public_id": "thumbnail_20221106_171517_6d6410e178",
+            "resource_type": "image"
+          }
+        },
+        "large": {
+          "name": "large_20221106_171517.jpg",
+          "hash": "large_20221106_171517_6d6410e178",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "width": 1000,
+          "height": 563,
+          "size": 73.53,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1667751787/large_20221106_171517_6d6410e178.jpg",
+          "provider_metadata": {
+            "public_id": "large_20221106_171517_6d6410e178",
+            "resource_type": "image"
+          }
+        },
+        "medium": {
+          "name": "medium_20221106_171517.jpg",
+          "hash": "medium_20221106_171517_6d6410e178",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "width": 750,
+          "height": 422,
+          "size": 46.32,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1667751788/medium_20221106_171517_6d6410e178.jpg",
+          "provider_metadata": {
+            "public_id": "medium_20221106_171517_6d6410e178",
+            "resource_type": "image"
+          }
+        },
+        "small": {
+          "name": "small_20221106_171517.jpg",
+          "hash": "small_20221106_171517_6d6410e178",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "width": 500,
+          "height": 281,
+          "size": 23.56,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1667751789/small_20221106_171517_6d6410e178.jpg",
+          "provider_metadata": {
+            "public_id": "small_20221106_171517_6d6410e178",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [],
+      "createdAt": "2022-11-06T16:23:10.222Z",
+      "updatedAt": "2022-11-06T22:06:51.726Z",
+      "__v": 0,
+      "id": "6367df6e8d5270669022100a"
+    },
+    "Titel": "Pfadfinder zu Pathways",
+    "Slug": "pfadfinder-zu-toastmasters-pathways",
+    "Autor": "Tilo",
+    "Datum": "2022-11-07",
+    "Keywords": "toastmasters pathways projekt basecamp",
+    "Inhalt": "*V O R A B V E R S I O N*\n\n# Orientierung im Pathwaysdschungel!\n\nDu bist Mitglied in einem Toastmasters Club? Du willst ein (erstes) Redeprojekt angehen? Du findest Dich auf der Toastmasters-Website schwer zurecht? Du hast Fragen, wie du dort zum Ziel kommst? Hier findest Antworten rund um dieses Thema.\n\n## Was will ich/was brauche ich?\n- Technische Voraussetzungen.\n- Einloggen. \n- Pfad auswählen\n- Projekt beginnen\n- Projekt abschließen\n- Level abschließen\n- Weitere Hilfe\n\nDie gesamte Verwaltung geschieht über die Toastmasters-Website https://toastmasters.org. \n\n## Technische Voraussetzungen\nZum Loslegen brauchst du einen Computer mit Internetzugang und einen Browser. Der Browser sollte eine aktuelle Version (d.h. nicht älter als 6 Monate) - sein. Firefox, Chrome oder Edge sind geeignet. Mit dem Safari habe ich in der Vergangeneheit schon von Problemen gehört. Aber das kann sich von Version zu Version ändern. Der Internetexplorer funktioniert hier nicht und das wird auch immer so bleiben.\n\n*Tip* für Englischmuffel: Die gesamte Website von https://toastmasters.org ist auf englisch. Wenn Du den Chrome-Browser verwendest, kannst du jede Seite auf deutsch übersetzten lassen: einfach mit dem Mauszeiger irgendwo auf die Seite zeigen; rechte Maustaste drücken und 'auf Deutsch übersetzen' auswählen. Die Übersetzung ist inzwischen recht brauchbar.\n\n## Einloggen\nFür die meisten Tätigkeiten muss du eingeloggt sein. Deinen Zugang solltest du automatisch per Mail zugeschickt bekommen, sobald du von einem Vorstandsmitglied offiziell bei TMI (Toastmasters International (r)) gemeldet bist und deine Semestergebühr dort eingegangen ist. Falls du etwas vermisst, melde Dich schnell bei deinem Mentor oder einem Vorstandsmitglied.\n\n90% von dem, was du auf der Toastmasters-Website machen wird, findest du im Basecamp - dort musst du immer hin:\n\n![tmi01.png](https://res.cloudinary.com/dgibmteg8/image/upload/v1667840174/tmi01_207188e6f0.png)\n\n* (1) Hier findest du den Link zum an- oder abmelden. Dieser Bildschirm zeigt, dass ich mich gerade angemeldet habe.\n* (2-3) Über den Menüpunkt 'Education Programms' (Ausbildungsprogramme) kommst du zu \n* (4) einer weiteren Auswahl\n\n![tmi02.png](https://res.cloudinary.com/dgibmteg8/image/upload/v1667841231/tmi02_b9558921a3.png)\n\nÜber die Schaltfläche (1) kommst du zur Pfadauswahl. Mit (2) gelangst du dann in's Basecamp, wo du deine Projekte bzw. Pfad(e) verwalten kannst. Die Schaltfläche (3) siehst du nur, wenn du als Vorstandsmitglied weitergehende Aufgaben hast - z.B. bestätigen, dass ein Clubmitglied ein Pfad abgeschlossen hat. Über die Schaltfläche (4) kommst du in den Navigator, wo dir weitergehend deine Möglichkeiten in Pathways erklärt wird.\n\n## Pfad auswählen\n\nEinen Pfad auswählen ist wie in einem Webshop etwas einkaufen. Der 1. Pfad ist allerdings frei. Für jeden weiteren Pfad musst du 20 USD bezahlen (Stand Nov. 2022). An einem Pfad arbeitest du i.d.R. etwa zwei jahre. Diese Zeit variiert aber sehr stark und hängt von deiner Einsatzbereitschaft und Zielstrebigkeit ab.\nDu kannst zwar so viele Pfade gleichzeitig machen, wie du möchtest - aber es ist nicht sehr sinnvoll, mehr als 1-2 Pfade parallel abzuarbeiten.\n\n### Was ist ein Pfad?\nEin Pfad ist eine Sammlung von 15 (Rede)-Projekten. Diese sind in 5 Stufen (Level) aufgeteilt. Es gibt derzeit 11 unterschiedliche Pfade. Sie haben jeweils ihren eingenn Schwerpunkt (Präsentieren, Humorvoll sprechen, Dynamische Führung us.w). \n\nDer erste Level besteht aus vier Reden und ist bei allen Pfaden gleich. Die weiteren Level bestehen i.d.R. aus einem oder mehreren Pflichtprojekten und einem oder mehreren Projekten, die du dir aus einer vorgegebenen Aufgabenart auswählen kannst (Wahlprojekt). Du kannst zwar in jedes Level hineinschauen, aber du musst die Level der Reihe nach abschließen, um ein Projekt in einem höheren Level zu beginnen. Innerhalb eines Levels kannst du die Projekte nahezu in beliebiger Reihenfolge abarbeiten.\n\nEine knappe Übersicht über die aktuell vefügbaren Pfade findest du z.B. hier: https://www.toastmasters.org/the-navigator/pathways-learning-experience unter dem Abschnitt 'Which paths can I choose from and how do they work?'. Dort siehst du auch, dass wenige Pfade auch in Deutsch in Papierform zur Verfügung stehen.\n\n## Projekt beginnen\n\n### Basecamp\n\n![basecamp-800.png](https://res.cloudinary.com/dgibmteg8/image/upload/v1667905561/basecamp_800_a0e4c18684.png)\n\n\n### Der *Projektassistent*\nJedes Projekt verwaltest du mit dem Projektassistent (ich nenne das Ding mal so). Hier gehst du Schritt für Schritt durch (Informationen zur Aufgabe durchlesen, Planen, PDFs herunterladen, Selbsteinschätzung vorher/nachher eingeben, Projekt abschließen).\n\n![tmi04-800.png](https://res.cloudinary.com/dgibmteg8/image/upload/v1667922194/tmi04_800_dd1058b953.png)\n\n*Selbsteinschätzung*\n\n![tmi03-800.png](https://res.cloudinary.com/dgibmteg8/image/upload/v1667922140/tmi03_800_9e267d6c89.png)\n\n\n\n## Projekt abschließen\n\n## Level abschließen\n\n## Weitere Hilfe\n\nSolltest Du irgendwo nicht weiterkommen, kannst du - wie oben bereits geschrieben - deinen Mentor oder ein anderes Clubmitglied ansprechen. Es gibt auch den ['Navigator'](https://www.toastmasters.org/en-US//the-navigator). - die große Orientierungshilfe von Toastmasters.  Schau' gerne mal rein - ich bin neugierig auf deine Rückmeldung zu deiner Erfahrung.",
+    "published_at": "2022-11-06T16:39:16.593Z",
+    "createdAt": "2022-11-06T16:32:37.155Z",
+    "updatedAt": "2023-07-05T14:45:27.448Z",
+    "__v": 0,
+    "Lesezeit": 15,
+    "Teaser": "Überfordert bei Pathways? Das muss nicht sein - hier findest Du eine kurze und effektive Hilfe um deine Projekte im Toastmasters-Basecamp zu verwalten..",
+    "Avatar": {
+      "_id": "64a5752366f5f641547c883a",
+      "name": "Kein Titel (300 × 300 px) (2).png",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "Kein_Titel_300_300_px_2_183f3917bb",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 79.39,
+      "width": 300,
+      "height": 300,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688565026/Kein_Titel_300_300_px_2_183f3917bb.png",
+      "provider_metadata": {
+        "public_id": "Kein_Titel_300_300_px_2_183f3917bb",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_Kein Titel (300 × 300 px) (2).png",
+          "hash": "thumbnail_Kein_Titel_300_300_px_2_183f3917bb",
+          "ext": ".png",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 39.16,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688565027/thumbnail_Kein_Titel_300_300_px_2_183f3917bb.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_Kein_Titel_300_300_px_2_183f3917bb",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "6367e1a58d5270669022100b"
+      ],
+      "createdAt": "2023-07-05T13:50:27.472Z",
+      "updatedAt": "2023-07-06T08:47:29.668Z",
+      "__v": 0,
+      "id": "64a5752366f5f641547c883a"
+    },
+    "AutorInfo": "Als Clubpräsident liegt mir natürlich am Herzen, dass sich die Clubmitglieder die vielfältigen Möglichkeiten, die Toastmasters mit dem Ausbildungsprogramm *Pathways* bietet, voll ausnutzen. Seit ich die Einführung von Pathways 2019 erlebt habe, nehme ich wahr dass sich viele Mitglieder mit der Bedienung von Pathways schwer tun. Und das gilt nicht nur für die 'Altgedienten', für die digitale Welt ganz neu und ungewohnt ist. Dabei sind die Aufgaben denkbar überschaubar und mit Knoff-Hoff und ein wenig Übung leicht umzusetzen.",
+    "id": "6367e1a58d5270669022100b"
+  }
+]

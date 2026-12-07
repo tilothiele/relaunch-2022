@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_sections_article_lists",
+  "info": {
+    "displayName": "Article List",
+    "description": "Teaser list filtered by article type"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    },
+    "articleType": {
+      "type": "enumeration",
+      "enum": ["blog", "clubabend", "all"],
+      "default": "blog"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 8,
+      "min": 1,
+      "max": 24
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-a"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}

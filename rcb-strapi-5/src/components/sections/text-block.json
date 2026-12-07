@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_text_blocks",
+  "info": {
+    "displayName": "Text Block",
+    "description": "Simple title and body section"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-b"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}

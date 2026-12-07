@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_download_lists",
+  "info": {
+    "displayName": "Download List",
+    "description": "List downloads optionally filtered by category"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "category": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "plain"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}

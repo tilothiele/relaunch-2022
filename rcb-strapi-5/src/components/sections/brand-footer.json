@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_brand_footers",
+  "info": {
+    "displayName": "Brand Footer",
+    "description": "Toastmasters brand and club meta"
+  },
+  "options": {},
+  "attributes": {
+    "clubNumberLabel": {
+      "type": "string",
+      "default": "Toastmasters International Club-Nr. 2933296"
+    },
+    "clubUrl": {
+      "type": "string",
+      "default": "https://www.toastmasters.org/Find-a-Club/02933296-rednerclub-bergedorf"
+    },
+    "metaLine": {
+      "type": "string",
+      "default": "Area 2 · Division A · District 95"
+    },
+    "logoUrl": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-a"
+    }
+  }
+}

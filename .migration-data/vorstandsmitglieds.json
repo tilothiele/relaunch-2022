@@ -1,0 +1,359 @@
+[
+  {
+    "ord": 2,
+    "_id": "5f5e81e5ef03b600177d9275",
+    "name": "Tilo Thiele",
+    "Rolle": "VP Weiterbildung",
+    "createdAt": "2020-09-13T20:32:37.564Z",
+    "updatedAt": "2026-07-02T15:36:38.541Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "64a67f9e66f5f641547c8847",
+      "name": "2.png",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "2_6b89fb00e6",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 62.55,
+      "width": 300,
+      "height": 300,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633245/2_6b89fb00e6.png",
+      "provider_metadata": {
+        "public_id": "2_6b89fb00e6",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_2.png",
+          "hash": "thumbnail_2_6b89fb00e6",
+          "ext": ".png",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 28.5,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633246/thumbnail_2_6b89fb00e6.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_2_6b89fb00e6",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "5f5e81e5ef03b600177d9275"
+      ],
+      "createdAt": "2023-07-06T08:47:26.438Z",
+      "updatedAt": "2026-07-02T15:36:38.509Z",
+      "__v": 0,
+      "id": "64a67f9e66f5f641547c8847"
+    },
+    "id": "5f5e81e5ef03b600177d9275"
+  },
+  {
+    "ord": 3,
+    "_id": "5f5e8217ef03b600177d9277",
+    "name": "Astrid Fiedler",
+    "Rolle": "VP Mitgliedschaft und VP für Mentoring",
+    "createdAt": "2020-09-13T20:33:27.229Z",
+    "updatedAt": "2026-11-30T17:00:42.251Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "64a67f2866f5f641547c8843",
+      "name": "4.png",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "4_fae80f030e",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 83.55,
+      "width": 300,
+      "height": 300,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633127/4_fae80f030e.png",
+      "provider_metadata": {
+        "public_id": "4_fae80f030e",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_4.png",
+          "hash": "thumbnail_4_fae80f030e",
+          "ext": ".png",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 34.49,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633128/thumbnail_4_fae80f030e.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_4_fae80f030e",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "5f5e8217ef03b600177d9277"
+      ],
+      "createdAt": "2023-07-06T08:45:28.794Z",
+      "updatedAt": "2026-07-02T15:38:10.788Z",
+      "__v": 0,
+      "id": "64a67f2866f5f641547c8843"
+    },
+    "id": "5f5e8217ef03b600177d9277"
+  },
+  {
+    "ord": 6,
+    "_id": "5f5e8239ef03b600177d9279",
+    "name": "Petra Windt",
+    "Rolle": "Schatzmeisterin",
+    "createdAt": "2020-09-13T20:34:01.615Z",
+    "updatedAt": "2026-07-02T15:45:43.129Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "685c352152da06001a2e2291",
+      "name": "40150_Profilbild_Frau.jpg",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "40150_Profilbild_Frau_21d73a6ab7",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "size": 2.79,
+      "width": 300,
+      "height": 400,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1750873376/40150_Profilbild_Frau_21d73a6ab7.jpg",
+      "provider_metadata": {
+        "public_id": "40150_Profilbild_Frau_21d73a6ab7",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_40150_Profilbild_Frau.jpg",
+          "hash": "thumbnail_40150_Profilbild_Frau_21d73a6ab7",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "width": 117,
+          "height": 156,
+          "size": 1.34,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1750873377/thumbnail_40150_Profilbild_Frau_21d73a6ab7.jpg",
+          "provider_metadata": {
+            "public_id": "thumbnail_40150_Profilbild_Frau_21d73a6ab7",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "5f5e8239ef03b600177d9279"
+      ],
+      "createdAt": "2025-06-25T17:42:57.542Z",
+      "updatedAt": "2026-07-02T15:40:22.276Z",
+      "__v": 0,
+      "id": "685c352152da06001a2e2291"
+    },
+    "id": "5f5e8239ef03b600177d9279"
+  },
+  {
+    "ord": 5,
+    "_id": "5f5e8292ef03b600177d927d",
+    "name": "Gerhard Zittel",
+    "Rolle": "Schriftführer",
+    "createdAt": "2020-09-13T20:35:30.972Z",
+    "updatedAt": "2026-07-02T15:46:01.362Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "5f5e81d8ef03b600177d9273",
+      "name": "portrait-gerhard.jpg",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "portrait_gerhard_a15462bf89",
+      "ext": ".jpg",
+      "mime": "image/png",
+      "size": 548.12,
+      "width": 1200,
+      "height": 1200,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1626292603/portrait_gerhard_a15462bf89.png",
+      "provider_metadata": {
+        "public_id": "portrait_gerhard_a15462bf89",
+        "resource_type": "image"
+      },
+      "provider": "cloudinary",
+      "related": [
+        "5f5e8292ef03b600177d927d"
+      ],
+      "createdAt": "2020-09-13T20:32:24.620Z",
+      "updatedAt": "2026-07-02T15:38:55.413Z",
+      "__v": 0,
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_portrait-gerhard.jpg",
+          "hash": "thumbnail_portrait_gerhard_a15462bf89",
+          "ext": ".jpg",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 29.31,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1626292604/thumbnail_portrait_gerhard_a15462bf89.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_portrait_gerhard_a15462bf89",
+            "resource_type": "image"
+          }
+        },
+        "large": {
+          "name": "large_portrait-gerhard.jpg",
+          "hash": "large_portrait_gerhard_a15462bf89",
+          "ext": ".jpg",
+          "mime": "image/png",
+          "width": 1000,
+          "height": 1000,
+          "size": 898.16,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1626292605/large_portrait_gerhard_a15462bf89.png",
+          "provider_metadata": {
+            "public_id": "large_portrait_gerhard_a15462bf89",
+            "resource_type": "image"
+          }
+        },
+        "medium": {
+          "name": "medium_portrait-gerhard.jpg",
+          "hash": "medium_portrait_gerhard_a15462bf89",
+          "ext": ".jpg",
+          "mime": "image/png",
+          "width": 750,
+          "height": 750,
+          "size": 544.68,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1626292606/medium_portrait_gerhard_a15462bf89.png",
+          "provider_metadata": {
+            "public_id": "medium_portrait_gerhard_a15462bf89",
+            "resource_type": "image"
+          }
+        },
+        "small": {
+          "name": "small_portrait-gerhard.jpg",
+          "hash": "small_portrait_gerhard_a15462bf89",
+          "ext": ".jpg",
+          "mime": "image/png",
+          "width": 500,
+          "height": 500,
+          "size": 261.28,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1626292607/small_portrait_gerhard_a15462bf89.png",
+          "provider_metadata": {
+            "public_id": "small_portrait_gerhard_a15462bf89",
+            "resource_type": "image"
+          }
+        }
+      },
+      "id": "5f5e81d8ef03b600177d9273"
+    },
+    "id": "5f5e8292ef03b600177d927d"
+  },
+  {
+    "ord": 1,
+    "_id": "60ed56c2748a5c0017c0263e",
+    "name": "Benjamin Schwenke",
+    "Rolle": "Präsident",
+    "createdAt": "2021-07-13T09:02:58.394Z",
+    "updatedAt": "2026-07-02T15:35:43.123Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "64a6835666f5f641547c884b",
+      "name": "6.png",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "6_d20493e35b",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 63.76,
+      "width": 300,
+      "height": 300,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688634194/6_d20493e35b.png",
+      "provider_metadata": {
+        "public_id": "6_d20493e35b",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_6.png",
+          "hash": "thumbnail_6_d20493e35b",
+          "ext": ".png",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 30.75,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688634195/thumbnail_6_d20493e35b.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_6_d20493e35b",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "60ed56c2748a5c0017c0263e"
+      ],
+      "createdAt": "2023-07-06T09:03:18.414Z",
+      "updatedAt": "2026-07-02T15:36:38.509Z",
+      "__v": 0,
+      "id": "64a6835666f5f641547c884b"
+    },
+    "id": "60ed56c2748a5c0017c0263e"
+  },
+  {
+    "ord": 8,
+    "_id": "6a468724e8f2da0013d8f265",
+    "Rolle": "Saalmeister",
+    "name": "Hans Ruszanska",
+    "createdAt": "2026-07-02T15:43:32.416Z",
+    "updatedAt": "2026-07-02T15:43:41.888Z",
+    "__v": 0,
+    "avatar": {
+      "_id": "64a67ed866f5f641547c8841",
+      "name": "3.png",
+      "alternativeText": "",
+      "caption": "",
+      "hash": "3_d251ceda42",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 94.26,
+      "width": 300,
+      "height": 300,
+      "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633046/3_d251ceda42.png",
+      "provider_metadata": {
+        "public_id": "3_d251ceda42",
+        "resource_type": "image"
+      },
+      "formats": {
+        "thumbnail": {
+          "name": "thumbnail_3.png",
+          "hash": "thumbnail_3_d251ceda42",
+          "ext": ".png",
+          "mime": "image/png",
+          "width": 156,
+          "height": 156,
+          "size": 34.41,
+          "path": null,
+          "url": "https://res.cloudinary.com/dgibmteg8/image/upload/v1688633047/thumbnail_3_d251ceda42.png",
+          "provider_metadata": {
+            "public_id": "thumbnail_3_d251ceda42",
+            "resource_type": "image"
+          }
+        }
+      },
+      "provider": "cloudinary",
+      "related": [
+        "6a468724e8f2da0013d8f265"
+      ],
+      "createdAt": "2023-07-06T08:44:08.132Z",
+      "updatedAt": "2026-07-02T15:43:32.457Z",
+      "__v": 0,
+      "id": "64a67ed866f5f641547c8841"
+    },
+    "id": "6a468724e8f2da0013d8f265"
+  }
+]

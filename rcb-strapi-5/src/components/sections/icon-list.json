@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_icon_lists",
+  "info": {
+    "displayName": "Icon List",
+    "description": "Heading with iconed list items"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icon-item"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-a"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}

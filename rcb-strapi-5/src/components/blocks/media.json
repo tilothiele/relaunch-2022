@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blocks_medias",
+  "info": {
+    "displayName": "Media",
+    "description": "Image or video block"
+  },
+  "options": {},
+  "attributes": {
+    "media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "videos", "files"]
+    },
+    "mediaUrl": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string"
+    }
+  }
+}

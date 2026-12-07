@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_carousel_slides",
+  "info": {
+    "displayName": "Carousel Slide",
+    "description": "Slide with title, text and image"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": "CMS pages built from reusable sections"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero-media",
+        "sections.icon-list",
+        "sections.text-block",
+        "sections.media-carousel",
+        "sections.info-grid",
+        "sections.visit-contact",
+        "sections.map",
+        "sections.article-list",
+        "sections.board-grid",
+        "sections.brand-footer",
+        "sections.rich-text",
+        "sections.download-list",
+        "sections.single-content"
+      ]
+    }
+  }
+}

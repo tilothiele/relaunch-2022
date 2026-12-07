@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_sections_visit_contacts",
+  "info": {
+    "displayName": "Visit Contact",
+    "description": "Visit info plus contact form settings"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "addressHtml": {
+      "type": "richtext"
+    },
+    "showContactForm": {
+      "type": "boolean",
+      "default": true
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-a"
+    },
+    "anchorId": {
+      "type": "string",
+      "default": "kontakt"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_info_grids",
+  "info": {
+    "displayName": "Info Grid",
+    "description": "Grid of info cards"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.info-card"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["section-a", "section-b", "plain"],
+      "default": "section-b"
+    },
+    "anchorId": {
+      "type": "string"
+    }
+  }
+}
