@@ -92,6 +92,10 @@ h4 {
 	padding: 2rem 0;
 }
 
+.section-plain.section-map {
+	padding-block: 0;
+}
+
 .rcb-container {
 	width: min(100% - 2rem, 800px);
 	margin-inline: auto;
@@ -155,6 +159,96 @@ h4 {
 	background: color-mix(in srgb, var(--tmi-maroon) 85%, black);
 	color: white;
 	transform: translateY(-1px);
+}
+
+.rcb-button-quiet {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.65rem 1.25rem;
+	border-radius: 0.35rem;
+	background: transparent;
+	color: var(--tmi-loyal-blue);
+	font-weight: 600;
+	border: 1px solid var(--tmi-loyal-blue);
+	cursor: pointer;
+}
+
+.rcb-button-quiet:hover {
+	background: color-mix(in srgb, var(--tmi-loyal-blue) 8%, white);
+}
+
+.rcb-map-placeholder {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 360px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	cursor: pointer;
+	background: var(--rcb-bg-nav);
+}
+
+.rcb-map-placeholder img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.rcb-map-placeholder span {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min(36rem, calc(100% - 2rem));
+	transform: translate(-50%, -50%);
+	padding: 0.9rem 1.25rem;
+	background: color-mix(in srgb, var(--tmi-loyal-blue) 88%, transparent);
+	color: white;
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.35;
+	text-align: center;
+	white-space: normal;
+}
+
+.rcb-consent-dialog {
+	width: min(32rem, calc(100% - 2rem));
+	margin: auto;
+	padding: 0;
+	border: none;
+	border-radius: 0.5rem;
+	background: white;
+	color: var(--rcb-text);
+	box-shadow: 0 18px 48px
+		color-mix(in srgb, var(--tmi-loyal-blue) 32%, transparent);
+}
+
+.rcb-consent-dialog::backdrop {
+	background: color-mix(in srgb, var(--tmi-loyal-blue) 46%, transparent);
+}
+
+.rcb-consent-dialog-body {
+	padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.rcb-consent-dialog h2 {
+	margin: 0 0 0.75rem;
+	color: var(--tmi-loyal-blue);
+	font-size: 1.35rem;
+}
+
+.rcb-consent-dialog p {
+	margin: 0 0 1.25rem;
+}
+
+.rcb-consent-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: flex-end;
 }
 
 .rcb-button:focus-visible,

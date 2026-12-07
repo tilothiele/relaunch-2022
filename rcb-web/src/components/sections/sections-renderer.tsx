@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ContactForm } from '@/components/contact-form'
 import { Markdown } from '@/components/markdown'
+import { OsmMap } from '@/components/osm-map'
 import { SectionShell } from '@/components/sections/section-shell'
 import {
 	Article,
@@ -426,13 +427,11 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 				break
 			case 'sections.map':
 				nodes.push(
-					<section key={key} id={section.anchorId} className="section-plain p-0">
-						<iframe
-							title={section.label || section.title || 'Karte'}
-							className="h-[360px] w-full border-0"
-							loading="lazy"
-							referrerPolicy="no-referrer-when-downgrade"
-							src={`https://www.openstreetmap.org/export/embed.html?bbox=${Number(section.longitude) - 0.01}%2C${Number(section.latitude) - 0.008}%2C${Number(section.longitude) + 0.01}%2C${Number(section.latitude) + 0.008}&layer=mapnik&marker=${section.latitude}%2C${section.longitude}`}
+					<section key={key} id={section.anchorId} className="section-plain section-map">
+						<OsmMap
+							latitude={section.latitude}
+							longitude={section.longitude}
+							label={section.label || section.title}
 						/>
 					</section>,
 				)
