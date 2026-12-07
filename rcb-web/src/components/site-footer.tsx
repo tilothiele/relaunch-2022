@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PrivacySettings } from '@/components/privacy-settings'
 
 export function SiteFooter () {
 	return (
@@ -8,6 +9,7 @@ export function SiteFooter () {
 				<nav aria-label="Fußzeile" className="flex flex-wrap gap-4">
 					<Link href="/impressum">Impressum</Link>
 					<Link href="/datenschutz">Datenschutz</Link>
+					<PrivacySettings />
 					<Link href="/mitglied-werden">Mitglied werden</Link>
 				</nav>
 			</div>

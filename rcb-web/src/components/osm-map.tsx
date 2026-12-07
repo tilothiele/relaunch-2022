@@ -1,31 +1,17 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
-
-const CONSENT_COOKIE = 'rcb-external-content'
-const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 30
+import { useEffect, useId, useState } from 'react'
+import {
+	EXTERNAL_CONTENT_CHANGE_EVENT,
+	hasExternalContentConsent,
+	rememberExternalContentConsent,
+} from '@/lib/external-content-consent'
+import { useConsentDialog } from '@/components/use-consent-dialog'
 
 type OsmMapProps = {
 	latitude: number
 	longitude: number
 	label?: string
-}
-
-function hasExternalContentConsent () {
-	if (typeof document === 'undefined') return false
-	return document.cookie.split(';').some((entry) => {
-		return entry.trim() === `${CONSENT_COOKIE}=yes`
-	})
-}
-
-function rememberExternalContentConsent () {
-	const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-	document.cookie = [
-		`${CONSENT_COOKIE}=yes`,
-		`Max-Age=${CONSENT_MAX_AGE_SECONDS}`,
-		'Path=/',
-		'SameSite=Lax',
-	].join('; ') + secure
 }
 
 function mapSrc (latitude: number, longitude: number) {
@@ -41,34 +27,37 @@ function mapSrc (latitude: number, longitude: number) {
 
 export function OsmMap ({ latitude, longitude, label }: OsmMapProps) {
 	const [allowed, setAllowed] = useState(false)
-	const dialogRef = useRef<HTMLDialogElement>(null)
-	const titleRef = useRef<HTMLHeadingElement>(null)
 	const titleId = useId()
 	const descriptionId = useId()
+	const noteId = useId()
+	const {
+		dialogRef,
+		titleRef,
+		openDialog,
+		closeDialog,
+		handleDialogClick,
+		handleDialogClose,
+	} = useConsentDialog()
 
 	useEffect(() => {
-		if (hasExternalContentConsent()) setAllowed(true)
+		function syncConsent () {
+			setAllowed(hasExternalContentConsent())
+		}
+
+		syncConsent()
+		window.addEventListener(EXTERNAL_CONTENT_CHANGE_EVENT, syncConsent)
+		return () => {
+			window.removeEventListener(
+				EXTERNAL_CONTENT_CHANGE_EVENT,
+				syncConsent,
+			)
+		}
 	}, [])
-
-	function openDialog () {
-		const dialog = dialogRef.current
-		if (!dialog || dialog.open) return
-		dialog.showModal()
-		titleRef.current?.focus()
-	}
-
-	function closeDialog () {
-		dialogRef.current?.close()
-	}
 
 	function handleAllow () {
 		rememberExternalContentConsent()
 		setAllowed(true)
 		closeDialog()
-	}
-
-	function handleDialogClick (event: MouseEvent<HTMLDialogElement>) {
-		if (event.target === event.currentTarget) closeDialog()
 	}
 
 	if (!Number.isFinite(Number(latitude)) || !Number.isFinite(Number(longitude))) {
@@ -106,8 +95,9 @@ export function OsmMap ({ latitude, longitude, label }: OsmMapProps) {
 				ref={dialogRef}
 				className="rcb-consent-dialog"
 				aria-labelledby={titleId}
-				aria-describedby={descriptionId}
+				aria-describedby={`${descriptionId} ${noteId}`}
 				onClick={handleDialogClick}
+				onClose={handleDialogClose}
 			>
 				<div className="rcb-consent-dialog-body">
 					<h2 id={titleId} ref={titleRef} tabIndex={-1}>
@@ -118,17 +108,21 @@ export function OsmMap ({ latitude, longitude, label }: OsmMapProps) {
 						IP-Adresse an OpenStreetMap übermittelt werden. Mit Ja
 						merkt sich dieser Browser die Erlaubnis für 30 Tage.
 					</p>
+					<p id={noteId} className="rcb-consent-note">
+						Diese Einstellung kann über die Datenschutzeinstellungen
+						(siehe Fußbereich) jederzeit geändert werden.
+					</p>
 					<div className="rcb-consent-actions">
 						<button
 							type="button"
-							className="rcb-button-quiet"
+							className="rcb-consent-choice"
 							onClick={closeDialog}
 						>
 							Nein
 						</button>
 						<button
 							type="button"
-							className="rcb-button"
+							className="rcb-consent-choice"
 							onClick={handleAllow}
 						>
 							Ja
