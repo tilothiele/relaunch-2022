@@ -220,7 +220,11 @@ async function SingleContentSection ({
 	return (
 		<SectionShell variant={section.variant} anchorId={section.anchorId}>
 			{section.title ? <h2 className="section-title">{section.title}</h2> : null}
-			{section.source === 'next-meeting' && content && 'date' in content && content.date ? (
+			{section.source === 'next-meeting' &&
+			content &&
+			'date' in content &&
+			typeof content.date === 'string' &&
+			content.date ? (
 				<p className="text-center font-semibold text-[var(--tmi-maroon)]">
 					{formatGermanDateTime(content.date)}
 				</p>
