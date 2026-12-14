@@ -1,11 +1,12 @@
 import qs from 'qs'
 
 const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337'
+const STRAPI_PUBLIC_URL = process.env.STRAPI_PUBLIC_URL || STRAPI_URL
 
 export function mediaUrl (url?: string | null): string | undefined {
 	if (!url) return undefined
 	if (url.startsWith('http://') || url.startsWith('https://')) return url
-	return `${STRAPI_URL}${url.startsWith('/') ? '' : '/'}${url}`
+	return `${STRAPI_PUBLIC_URL}${url.startsWith('/') ? '' : '/'}${url}`
 }
 
 export type StrapiMedia = {

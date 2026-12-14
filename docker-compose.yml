@@ -1,0 +1,73 @@
+services:
+  rcb-strapi-5:
+    image: "${REPOSITORY:+${REPOSITORY}/}rcb-strapi-5:${VERSION:-latest}"
+    build:
+      context: ./rcb-strapi-5
+    restart: unless-stopped
+    ports:
+      - "${STRAPI_PORT:-1337}:1337"
+    environment:
+      HOST: "${HOST:-0.0.0.0}"
+      PORT: "1337"
+      APP_KEYS: "${APP_KEYS:?APP_KEYS is required}"
+      API_TOKEN_SALT: "${API_TOKEN_SALT:?API_TOKEN_SALT is required}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET is required}"
+      TRANSFER_TOKEN_SALT: "${TRANSFER_TOKEN_SALT:?TRANSFER_TOKEN_SALT is required}"
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required}"
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}"
+      WEBHOOKS_POPULATE_RELATIONS: "${WEBHOOKS_POPULATE_RELATIONS:-false}"
+      FLAG_NPS: "${FLAG_NPS:-true}"
+      FLAG_PROMOTE_EE: "${FLAG_PROMOTE_EE:-true}"
+      FLAG_DOC_LINKS: "${FLAG_DOC_LINKS:-true}"
+      DATABASE_CLIENT: "${DATABASE_CLIENT:-sqlite}"
+      DATABASE_FILENAME: "${DATABASE_FILENAME:-.tmp/data.db}"
+      # Weitere DATABASE_*-Variablen nur, wenn sie gesetzt sind.
+      DATABASE_URL:
+      DATABASE_HOST:
+      DATABASE_PORT:
+      DATABASE_NAME:
+      DATABASE_USERNAME:
+      DATABASE_PASSWORD:
+      DATABASE_SCHEMA:
+      DATABASE_SSL:
+      DATABASE_SSL_KEY:
+      DATABASE_SSL_CERT:
+      DATABASE_SSL_CA:
+      DATABASE_SSL_CAPATH:
+      DATABASE_SSL_CIPHER:
+      DATABASE_SSL_REJECT_UNAUTHORIZED:
+      DATABASE_POOL_MIN:
+      DATABASE_POOL_MAX:
+      DATABASE_CONNECTION_TIMEOUT:
+    volumes:
+      - strapi-data:/opt/app/.tmp
+      - strapi-uploads:/opt/app/public/uploads
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:1337/_health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  rcb-web:
+    image: "${REPOSITORY:+${REPOSITORY}/}rcb-web:${VERSION:-latest}"
+    build:
+      context: ./rcb-web
+    restart: unless-stopped
+    depends_on:
+      rcb-strapi-5:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      STRAPI_URL: "${STRAPI_URL:-http://rcb-strapi-5:1337}"
+      STRAPI_PUBLIC_URL: "${STRAPI_PUBLIC_URL:-http://localhost:1337}"
+      ALTCHA_HMAC_SECRET: "${ALTCHA_HMAC_SECRET:?ALTCHA_HMAC_SECRET is required}"
+
+volumes:
+  strapi-data:
+  strapi-uploads:

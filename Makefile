@@ -1,9 +1,9 @@
-# REGISTRY: Docker-Hub-Namespace, z. B. tilothiele (leer = kein Prefix)
+# REPOSITORY: Docker-Hub-Namespace, z. B. tilothiele (leer = kein Prefix)
 # VERSION: Image-Tag, Standard latest, z. B. 1.0.1
-REGISTRY ?=
+REPOSITORY ?=
 VERSION ?= latest
 
-IMAGE_PREFIX := $(if $(REGISTRY),$(REGISTRY)/)
+IMAGE_PREFIX := $(if $(REPOSITORY),$(REPOSITORY)/)
 
 WEB_IMAGE := $(IMAGE_PREFIX)rcb-web:$(VERSION)
 STRAPI_IMAGE := $(IMAGE_PREFIX)rcb-strapi-5:$(VERSION)
