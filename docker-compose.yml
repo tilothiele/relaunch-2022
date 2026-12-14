@@ -1,8 +1,6 @@
 services:
   rcb-strapi-5:
     image: "${REPOSITORY:+${REPOSITORY}/}rcb-strapi-5:${VERSION:-latest}"
-    build:
-      context: ./rcb-strapi-5
     restart: unless-stopped
     ports:
       - "${STRAPI_PORT:-1337}:1337"
@@ -57,8 +55,6 @@ services:
 
   rcb-web:
     image: "${REPOSITORY:+${REPOSITORY}/}rcb-web:${VERSION:-latest}"
-    build:
-      context: ./rcb-web
     restart: unless-stopped
     depends_on:
       rcb-strapi-5:
