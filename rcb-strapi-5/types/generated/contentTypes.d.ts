@@ -612,36 +612,6 @@ export interface ApiDownloadDownload extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiNextMeetingNextMeeting extends Struct.SingleTypeSchema {
-  collectionName: 'next_meetings';
-  info: {
-    description: 'Next clubabend info';
-    displayName: 'Next Meeting';
-    pluralName: 'next-meetings';
-    singularName: 'next-meeting';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    body: Schema.Attribute.RichText & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    date: Schema.Attribute.DateTime;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::next-meeting.next-meeting'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -675,41 +645,11 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.brand-footer',
         'sections.rich-text',
         'sections.download-list',
-        'sections.single-content',
       ]
     >;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiScheduleSchedule extends Struct.SingleTypeSchema {
-  collectionName: 'schedules';
-  info: {
-    description: 'Club schedule / termine';
-    displayName: 'Schedule';
-    pluralName: 'schedules';
-    singularName: 'schedule';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    body: Schema.Attribute.RichText & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::schedule.schedule'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1254,9 +1194,7 @@ declare module '@strapi/strapi' {
       'api::article.article': ApiArticleArticle;
       'api::board-member.board-member': ApiBoardMemberBoardMember;
       'api::download.download': ApiDownloadDownload;
-      'api::next-meeting.next-meeting': ApiNextMeetingNextMeeting;
       'api::page.page': ApiPagePage;
-      'api::schedule.schedule': ApiScheduleSchedule;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

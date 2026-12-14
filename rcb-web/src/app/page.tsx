@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PreviewBanner } from '@/components/preview-banner'
 import { SectionsRenderer } from '@/components/sections/sections-renderer'
 import { getPageBySlug } from '@/lib/strapi'
 
@@ -25,5 +26,10 @@ export default async function HomePage () {
 		)
 	}
 
-	return <SectionsRenderer sections={page.sections} />
+	return (
+		<>
+			<PreviewBanner />
+			<SectionsRenderer sections={page.sections} />
+		</>
+	)
 }

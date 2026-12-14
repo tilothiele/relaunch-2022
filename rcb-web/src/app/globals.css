@@ -10,7 +10,7 @@
 	--tmi-loyal-blue: #004165;
 	--tmi-cool-grey: #a9b2b1;
 	--tmi-happy-yellow: #f2df74;
-	--rcb-text: #5f6867;
+	--rcb-text: #1c2826;
 	--rcb-bg-a: #f4f6f6;
 	--rcb-bg-b: #fbfcfc;
 	--rcb-bg-nav: #e8f1f6;
@@ -34,6 +34,7 @@
 
 html {
 	scroll-behavior: smooth;
+	font-size: 125%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,7 +56,7 @@ body {
 	background: var(--background);
 	color: var(--foreground);
 	font-family: var(--font-cairo), sans-serif;
-	line-height: 1.6;
+	line-height: 1.65;
 }
 
 a {
@@ -68,13 +69,30 @@ a:hover {
 	color: color-mix(in srgb, var(--tmi-maroon) 70%, black);
 }
 
-h1,
-h2,
-h3,
-h4 {
-	color: var(--rcb-text);
-	line-height: 1.25;
+.rcb-nav a {
+	color: var(--tmi-loyal-blue);
 	font-weight: 600;
+	text-decoration: none;
+}
+
+.rcb-nav a:hover {
+	color: var(--tmi-loyal-blue);
+	text-decoration: underline;
+}
+
+.rcb-preview a {
+	color: white;
+}
+
+@layer base {
+	h1,
+	h2,
+	h3,
+	h4 {
+		color: var(--tmi-loyal-blue);
+		line-height: 1.25;
+		font-weight: 600;
+	}
 }
 
 .section-a {
@@ -109,7 +127,7 @@ h4 {
 .section-title {
 	text-align: center;
 	margin: 0 0 1.25rem;
-	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-size: clamp(1.85rem, 3vw, 2.45rem);
 	font-weight: 500;
 }
 

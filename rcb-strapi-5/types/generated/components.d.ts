@@ -207,22 +207,6 @@ export interface SectionsRichText extends Struct.ComponentSchema {
   };
 }
 
-export interface SectionsSingleContent extends Struct.ComponentSchema {
-  collectionName: 'components_sections_single_contents';
-  info: {
-    description: 'Embed next-meeting or schedule single type';
-    displayName: 'Single Content';
-  };
-  attributes: {
-    anchorId: Schema.Attribute.String;
-    source: Schema.Attribute.Enumeration<['next-meeting', 'schedule']> &
-      Schema.Attribute.Required;
-    title: Schema.Attribute.String;
-    variant: Schema.Attribute.Enumeration<['section-a', 'section-b', 'plain']> &
-      Schema.Attribute.DefaultTo<'section-a'>;
-  };
-}
-
 export interface SectionsTextBlock extends Struct.ComponentSchema {
   collectionName: 'components_sections_text_blocks';
   info: {
@@ -346,7 +330,6 @@ declare module '@strapi/strapi' {
       'sections.map': SectionsMap;
       'sections.media-carousel': SectionsMediaCarousel;
       'sections.rich-text': SectionsRichText;
-      'sections.single-content': SectionsSingleContent;
       'sections.text-block': SectionsTextBlock;
       'sections.visit-contact': SectionsVisitContact;
       'shared.carousel-slide': SharedCarouselSlide;

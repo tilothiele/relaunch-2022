@@ -40,8 +40,7 @@
         "sections.board-grid",
         "sections.brand-footer",
         "sections.rich-text",
-        "sections.download-list",
-        "sections.single-content"
+        "sections.download-list"
       ]
     }
   }

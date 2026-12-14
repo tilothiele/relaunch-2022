@@ -73,8 +73,6 @@ async function ensurePublicPermissions (strapi) {
 		'api::download.download.findOne',
 		'api::board-member.board-member.find',
 		'api::board-member.board-member.findOne',
-		'api::next-meeting.next-meeting.find',
-		'api::schedule.schedule.find',
 	]
 
 	const publicRole = await strapi.db.query('plugin::users-permissions.role').findOne({
@@ -112,32 +110,6 @@ async function upsertDocument (strapi, uid, where, data) {
 	if (existing?.[0]) {
 		const updated = await strapi.documents(uid).update({
 			documentId: existing[0].documentId,
-			data,
-		})
-		if (draftEnabled) {
-			await strapi.documents(uid).publish({ documentId: updated.documentId })
-		}
-		return updated
-	}
-
-	const created = await strapi.documents(uid).create({ data })
-	if (draftEnabled) {
-		await strapi.documents(uid).publish({ documentId: created.documentId })
-	}
-	return created
-}
-
-async function upsertSingle (strapi, uid, data) {
-	const draftEnabled = hasDraftAndPublish(strapi, uid)
-	const existingList = await strapi.documents(uid).findMany({
-		limit: 1,
-		...(draftEnabled ? { status: 'draft' } : {}),
-	})
-	const existing = existingList?.[0]
-
-	if (existing) {
-		const updated = await strapi.documents(uid).update({
-			documentId: existing.documentId,
 			data,
 		})
 		if (draftEnabled) {
@@ -471,23 +443,6 @@ async function seedBoard (strapi) {
 	}
 }
 
-async function seedSingles (strapi) {
-	const nextMeeting = readJson('naechster-clubabend.json')
-	const nextBody = await rewriteCloudinaryUrlsInMarkdown(
-		strapi,
-		nextMeeting.inhalt || '',
-	)
-	await upsertSingle(strapi, 'api::next-meeting.next-meeting', {
-		date: nextMeeting.Datum || null,
-		body: nextBody,
-	})
-
-	const schedule = readJson('termine.json')
-	await upsertSingle(strapi, 'api::schedule.schedule', {
-		body: schedule.inhalt || '',
-	})
-}
-
 async function seedDownloads (strapi) {
 	const downloads = buildDownloadsFromIntern()
 	for (const item of downloads) {
@@ -560,25 +515,6 @@ async function seedPages (strapi) {
 			})
 		}
 
-		if (slug === 'naechster-termin') {
-			sections.unshift({
-				__component: 'sections.single-content',
-				title: 'Nächster Termin',
-				source: 'next-meeting',
-				variant: 'section-a',
-				anchorId: 'naechster-termin',
-			})
-		}
-
-		if (slug === 'termine') {
-			sections.unshift({
-				__component: 'sections.single-content',
-				title: 'Termine',
-				source: 'schedule',
-				variant: 'section-a',
-			})
-		}
-
 		await upsertDocument(
 			strapi,
 			'api::page.page',
@@ -595,7 +531,11 @@ async function seedPages (strapi) {
 		)
 	}
 
-	// Ensure dedicated pages for next meeting / schedule even without markdown
+	const nextMeeting = readJson('naechster-clubabend.json')
+	const nextBody = await rewriteCloudinaryUrlsInMarkdown(
+		strapi,
+		nextMeeting.inhalt || '',
+	)
 	await upsertDocument(
 		strapi,
 		'api::page.page',
@@ -609,16 +549,17 @@ async function seedPages (strapi) {
 			},
 			sections: [
 				{
-					__component: 'sections.single-content',
+					__component: 'sections.rich-text',
 					title: 'Nächster Termin',
-					source: 'next-meeting',
-					variant: 'section-a',
+					body: nextBody,
+					variant: 'plain',
 					anchorId: 'naechster-termin',
 				},
 			],
 		},
 	)
 
+	const scheduleBody = readJson('termine.json').inhalt || ''
 	await upsertDocument(
 		strapi,
 		'api::page.page',
@@ -632,10 +573,10 @@ async function seedPages (strapi) {
 			},
 			sections: [
 				{
-					__component: 'sections.single-content',
+					__component: 'sections.rich-text',
 					title: 'Termine',
-					source: 'schedule',
-					variant: 'section-a',
+					body: scheduleBody,
+					variant: 'plain',
 				},
 			],
 		},
@@ -652,9 +593,6 @@ async function main () {
 
 		console.log('Seeding board members...')
 		await seedBoard(app)
-
-		console.log('Seeding singles...')
-		await seedSingles(app)
 
 		console.log('Seeding downloads...')
 		await seedDownloads(app)

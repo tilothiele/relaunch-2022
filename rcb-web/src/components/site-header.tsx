@@ -24,11 +24,14 @@ export function SiteHeader () {
 					/>
 					<span className="sr-only">Rednerclub Bergedorf</span>
 				</Link>
-				<nav aria-label="Hauptnavigation" className="hidden lg:block">
-					<ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-[var(--rcb-green)]">
+				<nav aria-label="Hauptnavigation" className="rcb-nav hidden lg:block">
+					<ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
 						{navItems.map((item) => (
 							<li key={item.href}>
-								<Link href={item.href} className="no-underline hover:underline">
+								<Link
+									href={item.href}
+									className="text-[var(--tmi-loyal-blue)] no-underline hover:underline"
+								>
 									{item.label}
 								</Link>
 							</li>
@@ -36,10 +39,10 @@ export function SiteHeader () {
 					</ul>
 				</nav>
 				<details className="relative lg:hidden">
-					<summary className="cursor-pointer list-none rounded border border-[var(--rcb-green)] px-3 py-2 text-sm font-semibold text-[var(--rcb-green)]">
+					<summary className="cursor-pointer list-none rounded border border-[var(--tmi-loyal-blue)] px-3 py-2 font-semibold text-[var(--tmi-loyal-blue)]">
 						Menü
 					</summary>
-					<ul className="absolute right-0 mt-2 min-w-56 rounded border border-black/10 bg-white p-3 shadow-lg">
+					<ul className="rcb-nav absolute right-0 mt-2 min-w-64 rounded border border-black/10 bg-white p-3 shadow-lg">
 						{navItems.map((item) => (
 							<li key={item.href} className="py-1">
 								<Link href={item.href} className="no-underline">

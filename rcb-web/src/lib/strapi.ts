@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers'
 import qs from 'qs'
 
 const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337'
@@ -32,18 +33,22 @@ export type StrapiListResponse<T> = {
 	}
 }
 
-export type StrapiSingleResponse<T> = {
-	data: T | null
-	meta: Record<string, unknown>
-}
-
-async function strapiFetch<T> (path: string, query?: Record<string, unknown>): Promise<T> {
+async function strapiFetch<T> (
+	path: string,
+	query?: Record<string, unknown>,
+	draft = false,
+): Promise<T> {
 	const queryString = query
 		? `?${qs.stringify(query, { encodeValuesOnly: true })}`
 		: ''
 	const url = `${STRAPI_URL}/api${path}${queryString}`
+	const headers: Record<string, string> = {}
+	const token = process.env.STRAPI_API_TOKEN
+	if (draft && token) headers.Authorization = `Bearer ${token}`
+
 	const res = await fetch(url, {
-		next: { revalidate: 60 },
+		headers,
+		...(draft ? { cache: 'no-store' } : { next: { revalidate: 60 } }),
 	})
 	if (!res.ok) {
 		throw new Error(`Strapi ${res.status} for ${url}`)
@@ -178,14 +183,6 @@ export type Section =
 			variant?: string
 			anchorId?: string
 	  }
-	| {
-			__component: 'sections.single-content'
-			id: number
-			title?: string
-			source: 'next-meeting' | 'schedule'
-			variant?: string
-			anchorId?: string
-	  }
 
 export type Page = {
 	id: number
@@ -245,19 +242,6 @@ export type Download = {
 	ord: number
 }
 
-export type NextMeeting = {
-	id: number
-	documentId: string
-	date?: string
-	body: string
-}
-
-export type Schedule = {
-	id: number
-	documentId: string
-	body: string
-}
-
 const pagePopulate = {
 	seo: true,
 	sections: {
@@ -276,17 +260,22 @@ const pagePopulate = {
 			'sections.brand-footer': true,
 			'sections.rich-text': true,
 			'sections.download-list': true,
-			'sections.single-content': true,
 		},
 	},
 }
 
 export async function getPageBySlug (slug: string): Promise<Page | null> {
-	const res = await strapiFetch<StrapiListResponse<Page>>('/pages', {
-		filters: { slug: { $eq: slug } },
-		populate: pagePopulate,
-		pagination: { pageSize: 1 },
-	})
+	const { isEnabled } = await draftMode()
+	const res = await strapiFetch<StrapiListResponse<Page>>(
+		'/pages',
+		{
+			filters: { slug: { $eq: slug } },
+			populate: pagePopulate,
+			pagination: { pageSize: 1 },
+			status: isEnabled ? 'draft' : 'published',
+		},
+		isEnabled,
+	)
 	return res.data[0] || null
 }
 
@@ -314,6 +303,18 @@ export async function getArticles (options?: {
 		populate: { cover: true },
 	})
 	return res.data
+}
+
+export async function getArticleNeighbors (
+	article: Pick<Article, 'slug' | 'type'>,
+): Promise<{ back: Article | null; forward: Article | null }> {
+	const articles = await getArticles({ type: article.type, limit: 100 })
+	const index = articles.findIndex((item) => item.slug === article.slug)
+	if (index < 0) return { back: null, forward: null }
+	return {
+		back: articles[index - 1] ?? null,
+		forward: articles[index + 1] ?? null,
+	}
 }
 
 export async function getArticleBySlug (slug: string): Promise<Article | null> {
@@ -353,17 +354,5 @@ export async function getDownloads (category?: string): Promise<Download[]> {
 		pagination: { pageSize: 100 },
 		populate: { file: true },
 	})
-	return res.data
-}
-
-export async function getNextMeeting (): Promise<NextMeeting | null> {
-	const res = await strapiFetch<StrapiSingleResponse<NextMeeting>>(
-		'/next-meeting',
-	)
-	return res.data
-}
-
-export async function getSchedule (): Promise<Schedule | null> {
-	const res = await strapiFetch<StrapiSingleResponse<Schedule>>('/schedule')
 	return res.data
 }

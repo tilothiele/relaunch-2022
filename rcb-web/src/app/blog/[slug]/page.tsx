@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArticleNav } from '@/components/article-nav'
 import { Markdown } from '@/components/markdown'
-import { getArticleBySlug, mediaUrl } from '@/lib/strapi'
+import {
+	getArticleBySlug,
+	getArticleNeighbors,
+	mediaUrl,
+} from '@/lib/strapi'
 
 export const instant = false
 
@@ -25,14 +30,15 @@ export default async function BlogArticlePage ({ params }: PageProps) {
 	const { slug } = await params
 	const article = await getArticleBySlug(slug)
 	if (!article || article.type !== 'blog') notFound()
+	const neighbors = await getArticleNeighbors(article)
 
 	return (
 		<article className="rcb-container py-10">
-			<p className="mb-3 text-sm">
+			<p className="mb-3">
 				<Link href="/#blog">← Zum Blog</Link>
 			</p>
 			<h1 className="mb-3 text-4xl text-[var(--tmi-maroon)]">{article.title}</h1>
-			<p className="mb-8 text-sm opacity-80">
+			<p className="mb-8">
 				{[article.author, article.eventDate, article.readingTime ? `${article.readingTime} Min.` : null]
 					.filter(Boolean)
 					.join(' · ')}
@@ -88,6 +94,7 @@ export default async function BlogArticlePage ({ params }: PageProps) {
 					return null
 				})}
 			</div>
+			<ArticleNav back={neighbors.back} forward={neighbors.forward} />
 		</article>
 	)
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { PreviewBanner } from '@/components/preview-banner'
 import { SectionsRenderer } from '@/components/sections/sections-renderer'
 import { getPageBySlug } from '@/lib/strapi'
 
@@ -29,5 +30,10 @@ export default async function CmsPage ({ params }: PageProps) {
 	const page = await getPageBySlug(slug)
 	if (!page) notFound()
 
-	return <SectionsRenderer sections={page.sections} />
+	return (
+		<>
+			<PreviewBanner />
+			<SectionsRenderer sections={page.sections} />
+		</>
+	)
 }

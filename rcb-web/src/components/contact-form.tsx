@@ -70,7 +70,7 @@ export function ContactForm () {
 			onSubmit={handleSubmit}
 			className="grid gap-3 rounded-md bg-white/70 p-4 shadow-sm"
 		>
-			<label className="grid gap-1 text-sm">
+			<label className="grid gap-1">
 				Name
 				<input
 					required
@@ -80,7 +80,7 @@ export function ContactForm () {
 					disabled={status === 'submitting'}
 				/>
 			</label>
-			<label className="grid gap-1 text-sm">
+			<label className="grid gap-1">
 				E-Mail
 				<input
 					required
@@ -91,7 +91,7 @@ export function ContactForm () {
 					disabled={status === 'submitting'}
 				/>
 			</label>
-			<label className="grid gap-1 text-sm">
+			<label className="grid gap-1">
 				Nachricht
 				<textarea
 					required

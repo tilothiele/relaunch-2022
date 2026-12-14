@@ -12,6 +12,8 @@ services:
       ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET is required}"
       TRANSFER_TOKEN_SALT: "${TRANSFER_TOKEN_SALT:?TRANSFER_TOKEN_SALT is required}"
       TRANSFER_REMOTE_ENABLED: "${TRANSFER_REMOTE_ENABLED:-false}"
+      CLIENT_URL: "${CLIENT_URL:-http://localhost:3000}"
+      PREVIEW_SECRET: "${PREVIEW_SECRET:-}"
       JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required}"
       ENCRYPTION_KEY: "${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}"
       ADMIN_EMAIL:
@@ -66,6 +68,9 @@ services:
       STRAPI_URL: "${STRAPI_URL:-http://rcb-strapi-5:1337}"
       STRAPI_PUBLIC_URL: "${STRAPI_PUBLIC_URL:-http://localhost:1337}"
       ALTCHA_HMAC_SECRET: "${ALTCHA_HMAC_SECRET:?ALTCHA_HMAC_SECRET is required}"
+      PREVIEW_SECRET: "${PREVIEW_SECRET:-}"
+      STRAPI_API_TOKEN: "${STRAPI_API_TOKEN:-}"
+      STRAPI_ADMIN_URL: "${STRAPI_ADMIN_URL:-}"
     healthcheck:
       test:
         - CMD

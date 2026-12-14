@@ -30,11 +30,10 @@ Seeds:
 - `page` home + markdown pages as Dynamic Zone sections
 - `article` from blogbeiträge + clubabende
 - `download` from `/intern` links
-- `board-member`, `next-meeting`, `schedule`
+- `board-member`
 - **Media Library**: Cloudinary-/lokale Assets werden nach `public/uploads` importiert und an Felder (`cover`, `avatar`, `file`, carousel `image`, Hero-Poster/Video) gebunden. Deduplizierung über Caption `source:<url>`.
 
 ## Content model
 
 - Collections: `page`, `article`, `download`, `board-member`
-- Singles: `next-meeting`, `schedule`
 - Dynamic zones: `sections.*` (pages), `blocks.*` (articles)

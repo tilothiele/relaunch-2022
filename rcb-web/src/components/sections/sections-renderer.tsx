@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ContactForm } from '@/components/contact-form'
 import { Markdown } from '@/components/markdown'
 import { OsmMap } from '@/components/osm-map'
+import { MediaCarousel } from '@/components/sections/media-carousel'
 import { SectionShell } from '@/components/sections/section-shell'
 import {
 	Article,
@@ -10,8 +11,6 @@ import {
 	getArticles,
 	getBoardMembers,
 	getDownloads,
-	getNextMeeting,
-	getSchedule,
 	mediaUrl,
 	Section,
 } from '@/lib/strapi'
@@ -25,58 +24,6 @@ const iconGlyph: Record<string, string> = {
 	gem: '💎',
 	'hands-helping': '🤝',
 	'glass-cheers': '🥂',
-}
-
-const WEEKDAYS_DE = [
-	'Sonntag',
-	'Montag',
-	'Dienstag',
-	'Mittwoch',
-	'Donnerstag',
-	'Freitag',
-	'Samstag',
-]
-const MONTHS_DE = [
-	'Januar',
-	'Februar',
-	'März',
-	'April',
-	'Mai',
-	'Juni',
-	'Juli',
-	'August',
-	'September',
-	'Oktober',
-	'November',
-	'Dezember',
-]
-
-/** Stable date formatting without Date/locale APIs (Next cacheComponents). */
-function formatGermanDateTime (iso: string) {
-	const match = iso.match(
-		/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/,
-	)
-	if (!match) return iso
-	const year = Number(match[1])
-	const month = Number(match[2])
-	const day = Number(match[3])
-	const hour = match[4] || '00'
-	const minute = match[5] || '00'
-	// Zeller's congruence (UTC), returns 0=Saturday … convert to JS Sunday=0
-	const m = month < 3 ? month + 12 : month
-	const y = month < 3 ? year - 1 : year
-	const k = y % 100
-	const j = Math.floor(y / 100)
-	const h =
-		(day +
-			Math.floor((13 * (m + 1)) / 5) +
-			k +
-			Math.floor(k / 4) +
-			Math.floor(j / 4) +
-			5 * j) %
-		7
-	const weekday = WEEKDAYS_DE[(h + 6) % 7]
-	return `${weekday}, ${day}. ${MONTHS_DE[month - 1]} ${year} um ${hour}:${minute}`
 }
 
 function articleHref (article: Article) {
@@ -104,7 +51,7 @@ async function ArticleListSection ({
 						className="overflow-hidden rounded-md bg-white shadow-sm"
 					>
 						{mediaUrl(article.cover?.url || article.coverUrl) ? (
-							<div className="relative aspect-[16/10] bg-[var(--rcb-bg-a)]">
+							<div className="relative aspect-square bg-[var(--rcb-bg-a)]">
 								{/* eslint-disable-next-line @next/next/no-img-element */}
 								<img
 									src={mediaUrl(article.cover?.url || article.coverUrl)}
@@ -114,16 +61,16 @@ async function ArticleListSection ({
 							</div>
 						) : null}
 						<div className="p-4">
-							<p className="m-0 text-xs uppercase tracking-wide text-[var(--rcb-hellblau)]">
+							<p className="m-0 text-sm text-[var(--tmi-loyal-blue)]">
 								{article.type === 'clubabend' ? 'Clubabend' : 'Blog'}
 								{article.eventDate ? ` · ${article.eventDate}` : ''}
 							</p>
-							<h3 className="mt-2 text-lg">
+							<h3 className="mt-2 text-xl">
 								<Link href={articleHref(article)} className="no-underline">
 									{article.title}
 								</Link>
 							</h3>
-							<p className="mt-2 text-sm">{article.teaser}</p>
+							<p className="mt-2">{article.teaser}</p>
 						</div>
 					</article>
 				))}
@@ -207,33 +154,6 @@ async function DownloadListSection ({
 	)
 }
 
-async function SingleContentSection ({
-	section,
-}: {
-	section: Extract<Section, { __component: 'sections.single-content' }>
-}) {
-	const content =
-		section.source === 'next-meeting'
-			? await getNextMeeting()
-			: await getSchedule()
-
-	return (
-		<SectionShell variant={section.variant} anchorId={section.anchorId}>
-			{section.title ? <h2 className="section-title">{section.title}</h2> : null}
-			{section.source === 'next-meeting' &&
-			content &&
-			'date' in content &&
-			typeof content.date === 'string' &&
-			content.date ? (
-				<p className="text-center font-semibold text-[var(--tmi-maroon)]">
-					{formatGermanDateTime(content.date)}
-				</p>
-			) : null}
-			{content?.body ? <Markdown content={content.body} /> : <p>Kein Inhalt vorhanden.</p>}
-		</SectionShell>
-	)
-}
-
 function HeroMediaSection ({
 	section,
 }: {
@@ -243,7 +163,7 @@ function HeroMediaSection ({
 		<section className="relative isolate min-h-[70vh] overflow-hidden bg-[var(--tmi-loyal-blue)] text-white">
 			{mediaUrl(section.videoUrl) ? (
 				<video
-					className="absolute inset-0 h-full w-full object-cover opacity-70"
+					className="absolute inset-0 h-full w-full object-cover opacity-50"
 					autoPlay
 					muted
 					playsInline
@@ -253,7 +173,8 @@ function HeroMediaSection ({
 					<source src={mediaUrl(section.videoUrl)} type="video/mp4" />
 				</video>
 			) : null}
-			<div className="absolute inset-0 bg-gradient-to-r from-[rgba(0,65,101,0.75)] to-[rgba(119,36,50,0.35)]" />
+			<div className="absolute inset-0 bg-[rgba(0,22,38,0.55)]" />
+			<div className="absolute inset-0 bg-gradient-to-r from-[rgba(0,16,28,0.82)] via-[rgba(0,16,28,0.62)] to-[rgba(0,16,28,0.45)]" />
 			<div className="rcb-container-wide relative z-10 flex min-h-[70vh] flex-col justify-end gap-6 py-16 md:justify-center">
 				<p className="rcb-reveal m-0 text-sm uppercase tracking-[0.2em] text-[var(--tmi-happy-yellow)]">
 					{section.eyebrow || 'Toastmasters International'}
@@ -304,11 +225,11 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 							{(section.items || []).map((item, index) => (
 								<li
 									key={`${item.icon}-${index}`}
-									className="grid grid-cols-[2.5rem_1fr] gap-3 rounded-md bg-white/70 p-4"
+									className="grid grid-cols-[3.2rem_1fr] items-center gap-4 rounded-md bg-white/70 p-4"
 								>
 									<span
 										aria-hidden
-										className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tmi-maroon)] text-sm text-white"
+										className="flex h-[3.2rem] w-[3.2rem] items-center justify-center text-[2.8rem] leading-none"
 									>
 										{iconGlyph[item.icon] || item.icon.slice(0, 1).toUpperCase()}
 									</span>
@@ -339,31 +260,14 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 						anchorId={section.anchorId}
 					>
 						{section.title ? <h2 className="section-title">{section.title}</h2> : null}
-						<div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
-							{(section.slides || []).map((slide, index) => (
-								<figure
-									key={`${slide.title}-${index}`}
-									className="m-0 min-w-[85%] snap-center overflow-hidden rounded-md bg-white shadow-sm sm:min-w-[70%]"
-								>
-									{mediaUrl(slide.image?.url || slide.imageUrl) ? (
-										<div className="relative aspect-[16/10]">
-											{/* eslint-disable-next-line @next/next/no-img-element */}
-											<img
-												src={mediaUrl(slide.image?.url || slide.imageUrl)}
-												alt={slide.title}
-												className="h-full w-full object-cover"
-											/>
-										</div>
-									) : null}
-									<figcaption className="p-4">
-										<strong className="block text-[var(--tmi-maroon)]">
-											{slide.title}
-										</strong>
-										<p className="mt-2 mb-0 text-sm">{slide.text}</p>
-									</figcaption>
-								</figure>
-							))}
-						</div>
+						<MediaCarousel
+							slides={(section.slides || []).map((slide) => ({
+								title: slide.title,
+								text: slide.text,
+								imageUrl: mediaUrl(slide.image?.url || slide.imageUrl),
+								alt: slide.image?.alternativeText || slide.title,
+							}))}
+						/>
 					</SectionShell>,
 				)
 				break
@@ -381,7 +285,7 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 									key={card.title}
 									className="rounded-md bg-white p-5 text-center shadow-sm"
 								>
-									<div className="mb-3 text-2xl" aria-hidden>
+									<div className="mb-3 text-[3rem] leading-none" aria-hidden>
 										{card.icon ? iconGlyph[card.icon] || '★' : '★'}
 									</div>
 									<h3 className="m-0 text-lg text-[var(--tmi-maroon)]">{card.title}</h3>
@@ -485,9 +389,6 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 				break
 			case 'sections.download-list':
 				nodes.push(<DownloadListSection key={key} section={section} />)
-				break
-			case 'sections.single-content':
-				nodes.push(<SingleContentSection key={key} section={section} />)
 				break
 			default:
 				break
