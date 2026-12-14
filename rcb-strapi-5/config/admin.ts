@@ -8,8 +8,16 @@ function clientOrigin (raw: string): string {
   }
 }
 
+function normalizeSecret (value: string): string {
+  const trimmed = value.trim();
+  const quoted =
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+    || (trimmed.startsWith('"') && trimmed.endsWith('"'));
+  return quoted ? trimmed.slice(1, -1).trim() : trimmed;
+}
+
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => {
-  const previewSecret = env('PREVIEW_SECRET', '');
+  const previewSecret = normalizeSecret(env('PREVIEW_SECRET', ''));
   const clientUrl = clientOrigin(env('CLIENT_URL', 'http://localhost:3000'));
 
   return {
