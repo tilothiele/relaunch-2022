@@ -2,8 +2,8 @@ services:
   rcb-strapi-5:
     image: "${REPOSITORY:+${REPOSITORY}/}rcb-strapi-5:${VERSION:-latest}"
     restart: unless-stopped
-    ports:
-      - "${STRAPI_PORT:-1337}:1337"
+#    ports:
+#      - "${STRAPI_PORT:-1337}:1337"
     environment:
       HOST: "${HOST:-0.0.0.0}"
       PORT: "1337"
@@ -59,8 +59,8 @@ services:
     depends_on:
       rcb-strapi-5:
         condition: service_healthy
-    ports:
-      - "${WEB_PORT:-3000}:3000"
+#    ports:
+#      - "${WEB_PORT:-3000}:3000"
     environment:
       STRAPI_URL: "${STRAPI_URL:-http://rcb-strapi-5:1337}"
       STRAPI_PUBLIC_URL: "${STRAPI_PUBLIC_URL:-http://localhost:1337}"
