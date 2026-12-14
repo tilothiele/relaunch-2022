@@ -36,12 +36,12 @@ services:
       DATABASE_SSL_CAPATH:
       DATABASE_SSL_CIPHER:
       DATABASE_SSL_REJECT_UNAUTHORIZED:
-      DATABASE_POOL_MIN:
-      DATABASE_POOL_MAX:
-      DATABASE_CONNECTION_TIMEOUT:
+      DATABASE_POOL_MIN: "${DATABASE_POOL_MIN:-2}"
+      DATABASE_POOL_MAX: "${DATABASE_POOL_MAX:-10}"
+      DATABASE_CONNECTION_TIMEOUT: "${DATABASE_CONNECTION_TIMEOUT:-60000}"
     volumes:
       - strapi-data:/opt/app/.tmp
-      - strapi-uploads:/opt/app/public/uploads
+      - strapi-public:/opt/app/public
     healthcheck:
       test:
         - CMD
@@ -65,7 +65,17 @@ services:
       STRAPI_URL: "${STRAPI_URL:-http://rcb-strapi-5:1337}"
       STRAPI_PUBLIC_URL: "${STRAPI_PUBLIC_URL:-http://localhost:1337}"
       ALTCHA_HMAC_SECRET: "${ALTCHA_HMAC_SECRET:?ALTCHA_HMAC_SECRET is required}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 volumes:
   strapi-data:
-  strapi-uploads:
+  strapi-public:

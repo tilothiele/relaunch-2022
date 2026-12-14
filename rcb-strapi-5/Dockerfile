@@ -27,4 +27,6 @@ WORKDIR /opt/app
 COPY --from=build --chown=node:node /opt/app ./
 RUN mkdir -p .tmp public/uploads
 EXPOSE 1337
+HEALTHCHECK --interval=10s --timeout=5s --start-period=40s --retries=10 \
+	CMD ["node", "-e", "fetch('http://127.0.0.1:1337/_health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"]
 CMD ["npm", "run", "start"]
