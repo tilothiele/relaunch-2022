@@ -1,9 +1,12 @@
 'use client'
 
 import {
+	type ChangeEvent,
 	FormEvent,
 	useEffect,
+	useRef,
 	useState,
+	useSyncExternalStore,
 	type CSSProperties,
 } from 'react'
 import 'altcha'
@@ -12,14 +15,71 @@ import 'altcha/types/react'
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error'
 
+type FieldValidity = {
+	name: boolean
+	email: boolean
+	message: boolean
+}
+
+const NO_VALID_FIELDS: FieldValidity = {
+	name: false,
+	email: false,
+	message: false,
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Das Altcha-Widget ist ein Custom Element und existiert nur im Browser.
+// Während des SSR/Hydration bleibt es ausgeblendet (getServerSnapshot: false).
+const subscribeNever = () => () => {}
+const isClientSnapshot = () => true
+const isServerSnapshot = () => false
+
 export function ContactForm () {
 	const [status, setStatus] = useState<Status>('idle')
 	const [error, setError] = useState<string | null>(null)
-	const [ready, setReady] = useState(false)
+	const ready = useSyncExternalStore(
+		subscribeNever,
+		isClientSnapshot,
+		isServerSnapshot,
+	)
+	const [fieldsValid, setFieldsValid] = useState<FieldValidity>(NO_VALID_FIELDS)
+	const [altchaVerified, setAltchaVerified] = useState(false)
+	const widgetRef = useRef<HTMLElement | null>(null)
 
+	// Das Altcha-Widget feuert beim Zustandswechsel ein `statechange`-Event
+	// aufs Host-Element – auch bei form.reset() nach erfolgreichem Versand.
 	useEffect(() => {
-		setReady(true)
-	}, [])
+		const widget = widgetRef.current
+		if (!widget) return
+
+		function handleStateChange (event: Event) {
+			const detail = (event as CustomEvent<{ state?: string }>).detail
+			setAltchaVerified(detail?.state === 'verified')
+		}
+
+		widget.addEventListener('statechange', handleStateChange)
+		return () => widget.removeEventListener('statechange', handleStateChange)
+	}, [ready])
+
+	function handleFieldChange (
+		event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+	) {
+		const form = event.currentTarget.form
+		if (!form) return
+		const data = new FormData(form)
+		setFieldsValid({
+			name: String(data.get('name') || '').trim().length > 0,
+			email: EMAIL_PATTERN.test(String(data.get('email') || '').trim()),
+			message: String(data.get('message') || '').trim().length > 0,
+		})
+	}
+
+	const canSubmit =
+		fieldsValid.name &&
+		fieldsValid.email &&
+		fieldsValid.message &&
+		altchaVerified
 
 	async function handleSubmit (event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
@@ -58,6 +118,7 @@ export function ContactForm () {
 			}
 
 			form.reset()
+			setFieldsValid(NO_VALID_FIELDS)
 			setStatus('sent')
 		} catch {
 			setStatus('error')
@@ -77,6 +138,7 @@ export function ContactForm () {
 					name="name"
 					className="rounded border border-black/15 px-3 py-2"
 					autoComplete="name"
+					onChange={handleFieldChange}
 					disabled={status === 'submitting'}
 				/>
 			</label>
@@ -88,6 +150,7 @@ export function ContactForm () {
 					name="email"
 					className="rounded border border-black/15 px-3 py-2"
 					autoComplete="email"
+					onChange={handleFieldChange}
 					disabled={status === 'submitting'}
 				/>
 			</label>
@@ -98,12 +161,14 @@ export function ContactForm () {
 					name="message"
 					rows={5}
 					className="rounded border border-black/15 px-3 py-2"
+					onChange={handleFieldChange}
 					disabled={status === 'submitting'}
 				/>
 			</label>
 
 			{ready ? (
 				<altcha-widget
+					ref={widgetRef}
 					challenge="/api/altcha/challenge"
 					language="de"
 					name="altcha"
@@ -116,7 +181,7 @@ export function ContactForm () {
 			<button
 				type="submit"
 				className="rcb-button w-fit"
-				disabled={status === 'submitting'}
+				disabled={status === 'submitting' || !canSubmit}
 			>
 				{status === 'submitting' ? 'Wird gesendet…' : 'Nachricht senden'}
 			</button>
