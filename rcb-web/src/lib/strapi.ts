@@ -302,6 +302,7 @@ export type Download = {
 	documentId: string
 	title: string
 	description?: string | null
+	version?: string | null
 	file?: StrapiMedia
 	ord: number
 }

@@ -118,15 +118,17 @@ function DownloadListSection ({
 	section: Extract<Section, { __component: 'sections.download-list' }>
 }) {
 	const downloads = (section.downloads ?? []).slice(0, 100)
+	const hasVersion = downloads.some((item) => item.version?.trim())
 
 	return (
 		<SectionShell variant={section.variant} anchorId={section.anchorId}>
 			{section.title ? <h2 className="section-title">{section.title}</h2> : null}
 			{section.intro ? <p className="rcb-download-intro">{section.intro}</p> : null}
 			{downloads.length > 0 ? (
-				<ul className="rcb-downloads">
+				<ul className={hasVersion ? 'rcb-downloads rcb-downloads-versioned' : 'rcb-downloads'}>
 					{downloads.map((item) => {
 						const href = mediaUrl(item.file?.url)
+						const version = item.version?.trim()
 						return (
 							<li key={item.documentId || item.id}>
 								{href ? (
@@ -136,6 +138,9 @@ function DownloadListSection ({
 								) : (
 									<span>{item.title}</span>
 								)}
+								{hasVersion ? (
+									<span className="rcb-download-version">{version}</span>
+								) : null}
 								{item.description ? (
 									<span className="rcb-download-description">
 										{item.description}

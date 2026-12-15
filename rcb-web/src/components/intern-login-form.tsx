@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, type ReactNode } from 'react'
 import { loginIntern, type InternLoginState } from '@/lib/intern-actions'
 
 const initialState: InternLoginState = {}
@@ -8,9 +8,14 @@ const initialState: InternLoginState = {}
 type InternLoginFormProps = {
 	next: string
 	idPrefix: string
+	actions?: ReactNode
 }
 
-export function InternLoginForm ({ next, idPrefix }: InternLoginFormProps) {
+export function InternLoginForm ({
+	next,
+	idPrefix,
+	actions,
+}: InternLoginFormProps) {
 	const [state, action, pending] = useActionState(loginIntern, initialState)
 	const inputId = `${idPrefix}-password`
 	const errorId = `${idPrefix}-error`
@@ -42,9 +47,18 @@ export function InternLoginForm ({ next, idPrefix }: InternLoginFormProps) {
 					{state.error}
 				</p>
 			) : null}
-			<button type="submit" className="rcb-button" disabled={pending}>
-				{pending ? 'Prüfen…' : 'Einloggen'}
-			</button>
+			{actions ? (
+				<div className="rcb-login-actions">
+					<button type="submit" className="rcb-button" disabled={pending}>
+						{pending ? 'Prüfen…' : 'Einloggen'}
+					</button>
+					{actions}
+				</div>
+			) : (
+				<button type="submit" className="rcb-button" disabled={pending}>
+					{pending ? 'Prüfen…' : 'Einloggen'}
+				</button>
+			)}
 		</form>
 	)
 }

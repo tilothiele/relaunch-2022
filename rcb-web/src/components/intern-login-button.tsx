@@ -98,12 +98,21 @@ export function InternLoginButton ({ loggedIn }: InternLoginButtonProps) {
 					{loggedIn ? (
 						<>
 							<p>Du bist angemeldet und kannst interne Seiten sehen.</p>
-							<form action={logoutIntern}>
-								<input type="hidden" name="next" value={pathname} />
-								<button type="submit" className="rcb-button">
-									Abmelden
+							<div className="rcb-login-actions">
+								<form action={logoutIntern}>
+									<input type="hidden" name="next" value={pathname} />
+									<button type="submit" className="rcb-button">
+										Abmelden
+									</button>
+								</form>
+								<button
+									type="button"
+									className="rcb-button-quiet"
+									onClick={() => setIsOpen(false)}
+								>
+									Schließen
 								</button>
-							</form>
+							</div>
 						</>
 					) : (
 						<>
@@ -111,16 +120,18 @@ export function InternLoginButton ({ loggedIn }: InternLoginButtonProps) {
 							<InternLoginForm
 								next={pathname}
 								idPrefix="intern-dialog"
+								actions={(
+									<button
+										type="button"
+										className="rcb-button-quiet"
+										onClick={() => setIsOpen(false)}
+									>
+										Schließen
+									</button>
+								)}
 							/>
 						</>
 					)}
-					<button
-						type="button"
-						className="rcb-button-quiet mt-3"
-						onClick={() => setIsOpen(false)}
-					>
-						Schließen
-					</button>
 				</div>
 			</dialog>
 		</>
