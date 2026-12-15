@@ -47,16 +47,24 @@ export async function SiteHeader () {
 	return (
 		<header className="sticky top-0 z-40 border-b border-black/5 bg-[var(--rcb-bg-nav)]/90 backdrop-blur-md">
 			<div className="rcb-container-wide flex items-center justify-between gap-4 py-3">
-				<Link href="/" className="inline-flex items-center gap-3 no-underline">
+				<div className="inline-flex items-center gap-3">
 					<Image
-						src="/images/logos/rcb-logo-98x58.png"
-						alt="Rednerclub Bergedorf"
-						width={98}
+						src="/images/logos/icon-TMI-LogoWebsite-small.png"
+						alt="Toastmasters International"
+						width={77}
 						height={58}
 						priority
 					/>
-					<span className="sr-only">Rednerclub Bergedorf</span>
-				</Link>
+					<Link href="/" className="inline-flex items-center no-underline">
+						<Image
+							src="/images/logos/rcb-logo-98x58.png"
+							alt="Rednerclub Bergedorf"
+							width={98}
+							height={58}
+							priority
+						/>
+					</Link>
+				</div>
 				<div className="flex items-center gap-3">
 					<nav aria-label="Hauptnavigation" className="rcb-nav hidden lg:block">
 						<ul className="flex flex-wrap items-center gap-x-5 gap-y-2">

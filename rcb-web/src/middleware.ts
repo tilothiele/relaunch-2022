@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-export function middleware (_request: NextRequest) {
-	const response = NextResponse.next()
+export function middleware (request: NextRequest) {
+	const requestHeaders = new Headers(request.headers)
+	requestHeaders.set('x-rcb-path', request.nextUrl.pathname)
+	const response = NextResponse.next({
+		request: { headers: requestHeaders },
+	})
 	const adminUrl = process.env.STRAPI_ADMIN_URL
 	if (!adminUrl) return response
 

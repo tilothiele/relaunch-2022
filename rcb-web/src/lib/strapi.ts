@@ -204,6 +204,7 @@ export type Page = {
 	documentId: string
 	title: string
 	slug: string
+	updatedAt?: string | null
 	NurIntern?: boolean | null
 	seo?: Seo
 	sections?: Section[]
@@ -331,6 +332,26 @@ const pagePopulate = {
 	},
 }
 
+export async function getPageModificationDate (
+	slug: string,
+): Promise<string | null> {
+	const { isEnabled } = await draftMode()
+	const res = await strapiFetch<StrapiListResponse<{
+		updatedAt?: string | null
+	}>>(
+		'/pages',
+		{
+			filters: { slug: { $eq: slug } },
+			fields: ['updatedAt'],
+			pagination: { pageSize: 1 },
+			status: isEnabled ? 'draft' : 'published',
+		},
+		isEnabled,
+	)
+	const value = res.data[0]?.updatedAt?.trim()
+	return value || null
+}
+
 export async function getPageBySlug (slug: string): Promise<Page | null> {
 	const { isEnabled } = await draftMode()
 	const res = await strapiFetch<StrapiListResponse<Page>>(
@@ -344,6 +365,59 @@ export async function getPageBySlug (slug: string): Promise<Page | null> {
 		isEnabled,
 	)
 	return res.data[0] || null
+}
+
+export async function getClubAlignment (): Promise<string | null> {
+	'use cache'
+	cacheLife('minutes')
+	try {
+		const res = await strapiFetch<{
+			data?: { ClubAlignment?: string | null } | null
+		}>('/site-setting', { fields: ['ClubAlignment'] })
+		const value = res.data?.ClubAlignment?.trim()
+		return value || null
+	} catch {
+		return null
+	}
+}
+
+type LegalPage = {
+	slug?: string | null
+}
+
+function legalHref (page?: LegalPage | null): string | null {
+	const slug = page?.slug?.trim().replace(/^\/+/, '')
+	if (!slug || slug.includes('\\') || slug.includes('..')) return null
+	const href = `/${slug}`
+	return isSafeHref(href) ? href : null
+}
+
+export async function getLegalLinks (): Promise<{
+	impressum: string | null
+	datenschutz: string | null
+}> {
+	'use cache'
+	cacheLife('minutes')
+	try {
+		const res = await strapiFetch<{
+			data?: {
+				impressum?: LegalPage | null
+				datenschutzerklaerung?: LegalPage | null
+			} | null
+		}>('/site-setting', {
+			fields: ['documentId'],
+			populate: {
+				impressum: { fields: ['slug'] },
+				datenschutzerklaerung: { fields: ['slug'] },
+			},
+		})
+		return {
+			impressum: legalHref(res.data?.impressum),
+			datenschutz: legalHref(res.data?.datenschutzerklaerung),
+		}
+	} catch {
+		return { impressum: null, datenschutz: null }
+	}
 }
 
 export async function getSiteMenu (): Promise<MenuItem[]> {

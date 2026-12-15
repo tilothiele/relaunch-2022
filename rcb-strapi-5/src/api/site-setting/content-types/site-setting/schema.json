@@ -18,6 +18,19 @@
     },
     "Menu": {
       "type": "json"
+    },
+    "ClubAlignment": {
+      "type": "string"
+    },
+    "impressum": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page.page"
+    },
+    "datenschutzerklaerung": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page.page"
     }
   }
 }

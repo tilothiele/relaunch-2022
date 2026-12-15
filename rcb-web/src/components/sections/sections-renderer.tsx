@@ -9,6 +9,7 @@ import {
 	BoardMember,
 	getArticles,
 	getBoardMembers,
+	getClubAlignment,
 	mediaUrl,
 	Section,
 } from '@/lib/strapi'
@@ -201,6 +202,12 @@ function HeroMediaSection ({
 export async function SectionsRenderer ({ sections }: { sections?: Section[] }) {
 	if (!sections?.length) return null
 
+	const clubAlignment = sections.some(
+		(section) => section.__component === 'sections.brand-footer',
+	)
+		? await getClubAlignment()
+		: null
+
 	const nodes = []
 	for (const [index, section] of sections.entries()) {
 		const key = `${section.__component}-${section.id}-${index}`
@@ -365,7 +372,9 @@ export async function SectionsRenderer ({ sections }: { sections?: Section[] }) 
 							) : (
 								<p className="m-0">{section.clubNumberLabel}</p>
 							)}
-							<p className="m-0 text-sm">{section.metaLine}</p>
+							{clubAlignment ? (
+								<p className="m-0 text-sm">{clubAlignment}</p>
+							) : null}
 						</div>
 					</SectionShell>,
 				)

@@ -666,9 +666,15 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    ClubAlignment: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    datenschutzerklaerung: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::page.page'
+    >;
+    impressum: Schema.Attribute.Relation<'oneToOne', 'api::page.page'>;
     KennwortIntern: Schema.Attribute.String & Schema.Attribute.Private;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
