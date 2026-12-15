@@ -2,6 +2,7 @@
 
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { verifyAltchaPayload } from '@/lib/altcha'
 import { INTERN_COOKIE, safeNext } from '@/lib/intern-session'
 import { loginInternPassword } from '@/lib/strapi'
 
@@ -22,6 +23,18 @@ export async function loginIntern (
 	formData: FormData,
 ): Promise<InternLoginState> {
 	const password = String(formData.get('password') || '')
+	let verification: Awaited<ReturnType<typeof verifyAltchaPayload>>
+	try {
+		verification = await verifyAltchaPayload(formData.get('altcha'))
+	} catch (error) {
+		console.error('[intern-login] ALTCHA', error)
+		return { error: 'Bitte die Bot-Prüfung abschließen.' }
+	}
+	if (verification.error || !verification.verification?.verified) {
+		return {
+			error: 'Bitte die Bot-Prüfung abschließen.',
+		}
+	}
 	if (!password.trim()) {
 		return { error: 'Bitte das Kennwort eingeben.' }
 	}

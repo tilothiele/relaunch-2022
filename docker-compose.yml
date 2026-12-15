@@ -65,6 +65,7 @@ services:
 #    ports:
 #      - "${WEB_PORT:-3000}:3000"
     environment:
+      CLIENT_URL: "${CLIENT_URL:?CLIENT_URL is required}"
       STRAPI_URL: "${STRAPI_URL:-http://rcb-strapi-5:1337}"
       STRAPI_PUBLIC_URL: "${STRAPI_PUBLIC_URL:-http://localhost:1337}"
       ALTCHA_HMAC_SECRET: "${ALTCHA_HMAC_SECRET:?ALTCHA_HMAC_SECRET is required}"

@@ -1,9 +1,23 @@
 'use client'
 
-import { useActionState, type ReactNode } from 'react'
+import {
+	useActionState,
+	useEffect,
+	useRef,
+	useState,
+	type CSSProperties,
+	type ReactNode,
+} from 'react'
+import 'altcha'
+import 'altcha/i18n/de'
+import 'altcha/types/react'
 import { loginIntern, type InternLoginState } from '@/lib/intern-actions'
 
 const initialState: InternLoginState = {}
+
+type AltchaWidgetElement = HTMLElement & {
+	reset: (newState?: string, err?: string | null) => void
+}
 
 type InternLoginFormProps = {
 	next: string
@@ -17,8 +31,44 @@ export function InternLoginForm ({
 	actions,
 }: InternLoginFormProps) {
 	const [state, action, pending] = useActionState(loginIntern, initialState)
+	const [ready, setReady] = useState(false)
+	const [verified, setVerified] = useState(false)
+	const widgetRef = useRef<AltchaWidgetElement>(null)
+	const wasPending = useRef(false)
 	const inputId = `${idPrefix}-password`
 	const errorId = `${idPrefix}-error`
+	const canSubmit = verified && !pending
+
+	useEffect(() => {
+		setReady(true)
+	}, [])
+
+	useEffect(() => {
+		const widget = widgetRef.current
+		if (!widget) return
+
+		function handleState (event: Event) {
+			const detail = (event as CustomEvent<{ state?: string }>).detail
+			setVerified(detail?.state === 'verified')
+		}
+
+		widget.addEventListener('statechange', handleState)
+		return () => widget.removeEventListener('statechange', handleState)
+	}, [ready])
+
+	useEffect(() => {
+		if (wasPending.current && !pending) {
+			setVerified(false)
+			widgetRef.current?.reset()
+		}
+		wasPending.current = pending
+	}, [pending])
+
+	const submitButton = (
+		<button type="submit" className="rcb-button" disabled={!canSubmit}>
+			{pending ? 'Prüfen…' : 'Einloggen'}
+		</button>
+	)
 
 	return (
 		<form action={action} className="grid gap-3">
@@ -42,6 +92,18 @@ export function InternLoginForm ({
 					className="rounded border border-black/15 px-3 py-2 font-normal text-[var(--rcb-text)]"
 				/>
 			</label>
+			{ready ? (
+				<altcha-widget
+					ref={widgetRef}
+					challenge="/api/altcha/challenge"
+					language="de"
+					name="altcha"
+					auto="off"
+					style={{ '--altcha-max-width': '100%' } as CSSProperties}
+				/>
+			) : (
+				<p className="m-0 text-sm opacity-70">Bot-Prüfung wird geladen…</p>
+			)}
 			{state.error ? (
 				<p id={errorId} role="alert" className="m-0 text-[var(--tmi-maroon)]">
 					{state.error}
@@ -49,15 +111,11 @@ export function InternLoginForm ({
 			) : null}
 			{actions ? (
 				<div className="rcb-login-actions">
-					<button type="submit" className="rcb-button" disabled={pending}>
-						{pending ? 'Prüfen…' : 'Einloggen'}
-					</button>
+					{submitButton}
 					{actions}
 				</div>
 			) : (
-				<button type="submit" className="rcb-button" disabled={pending}>
-					{pending ? 'Prüfen…' : 'Einloggen'}
-				</button>
+				submitButton
 			)}
 		</form>
 	)

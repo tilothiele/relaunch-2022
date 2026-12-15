@@ -307,6 +307,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 70;
       }>;
+    noIndex: Schema.Attribute.Boolean;
     shareImage: Schema.Attribute.Media<'images'>;
   };
 }

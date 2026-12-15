@@ -309,6 +309,17 @@ a:hover {
 	transform: translateY(-1px);
 }
 
+.rcb-button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.rcb-button:disabled:hover {
+	background: var(--tmi-maroon);
+	transform: none;
+}
+
 .rcb-button-quiet {
 	display: inline-flex;
 	align-items: center;

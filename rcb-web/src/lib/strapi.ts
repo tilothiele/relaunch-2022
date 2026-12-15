@@ -75,6 +75,7 @@ export type Seo = {
 	metaTitle?: string
 	metaDescription?: string
 	keywords?: string
+	noIndex?: boolean | null
 }
 
 export type LinkItem = {
@@ -529,6 +530,118 @@ export async function getArticleBySlug (slug: string): Promise<Article | null> {
 		pagination: { pageSize: 1 },
 	})
 	return res.data[0] || null
+}
+
+export type SitemapEntry = {
+	path: string
+	updatedAt?: string
+}
+
+const RESERVED_PAGE_SLUGS = new Set(['blog', 'clubleben', 'api'])
+
+function publicSlug (slug: string): string | null {
+	const clean = slug.trim().replace(/^\/+|\/+$/g, '')
+	if (
+		!clean
+		|| clean.includes('..')
+		|| clean.includes('\\')
+		|| clean.includes('/')
+	) {
+		return null
+	}
+	return clean
+}
+
+function pagePath (slug: string): string | null {
+	const clean = publicSlug(slug)
+	if (!clean || RESERVED_PAGE_SLUGS.has(clean)) return null
+	return clean === 'home' ? '/' : `/${clean}`
+}
+
+function articlePath (type: string, slug: string): string | null {
+	const clean = publicSlug(slug)
+	if (!clean) return null
+	if (type === 'blog') return `/blog/${clean}`
+	if (type === 'clubabend') return `/clubleben/${clean}`
+	return null
+}
+
+function updatedAtValue (value: unknown): string | undefined {
+	if (typeof value !== 'string') return undefined
+	const trimmed = value.trim()
+	if (!trimmed || Number.isNaN(Date.parse(trimmed))) return undefined
+	return trimmed
+}
+
+async function fetchAll<T> (
+	path: string,
+	query: Record<string, unknown>,
+): Promise<T[]> {
+	const pageSize = 100
+	const items: T[] = []
+	let page = 1
+
+	while (page < 50) {
+		const res = await strapiFetch<StrapiListResponse<T>>(path, {
+			...query,
+			pagination: { page, pageSize },
+			status: 'published',
+		})
+		items.push(...res.data)
+		const pageCount = res.meta.pagination?.pageCount ?? 1
+		if (page >= pageCount) break
+		page += 1
+	}
+
+	return items
+}
+
+export async function getSitemapEntries (): Promise<SitemapEntry[]> {
+	'use cache'
+	cacheLife('minutes')
+
+	const pages = await fetchAll<{
+		slug?: string | null
+		updatedAt?: string | null
+		seo?: { noIndex?: boolean | null } | null
+	}>('/pages', {
+		fields: ['slug', 'updatedAt'],
+		populate: { seo: { fields: ['noIndex'] } },
+	})
+	const articles = await fetchAll<{
+		slug?: string | null
+		type?: string | null
+		updatedAt?: string | null
+	}>('/articles', {
+		fields: ['slug', 'type', 'updatedAt'],
+	})
+
+	const byPath = new Map<string, SitemapEntry>()
+
+	for (const page of pages) {
+		if (page.seo?.noIndex === true) continue
+		const path = page.slug ? pagePath(page.slug) : null
+		if (!path) continue
+		byPath.set(path, {
+			path,
+			updatedAt: updatedAtValue(page.updatedAt),
+		})
+	}
+
+	for (const article of articles) {
+		const path = article.slug && article.type
+			? articlePath(article.type, article.slug)
+			: null
+		if (!path) continue
+		byPath.set(path, {
+			path,
+			updatedAt: updatedAtValue(article.updatedAt),
+		})
+	}
+
+	return [...byPath.values()].sort((left, right) => (
+		left.path.localeCompare(right.path)
+	))
 }
 
 export async function getBoardMembers (): Promise<BoardMember[]> {
