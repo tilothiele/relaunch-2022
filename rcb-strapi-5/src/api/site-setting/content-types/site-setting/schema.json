@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "SiteSettings",
+    "description": "Internes Kennwort und Navigation"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "KennwortIntern": {
+      "type": "string",
+      "private": true
+    },
+    "Menu": {
+      "type": "json"
+    }
+  }
+}

@@ -7,10 +7,8 @@ import { SectionShell } from '@/components/sections/section-shell'
 import {
 	Article,
 	BoardMember,
-	Download,
 	getArticles,
 	getBoardMembers,
-	getDownloads,
 	mediaUrl,
 	Section,
 } from '@/lib/strapi'
@@ -113,43 +111,40 @@ async function BoardGridSection ({
 	)
 }
 
-async function DownloadListSection ({
+function DownloadListSection ({
 	section,
 }: {
 	section: Extract<Section, { __component: 'sections.download-list' }>
 }) {
-	const downloads: Download[] = await getDownloads(section.category)
-	const grouped = downloads.reduce<Record<string, Download[]>>((acc, item) => {
-		acc[item.category] = acc[item.category] || []
-		acc[item.category].push(item)
-		return acc
-	}, {})
+	const downloads = (section.downloads ?? []).slice(0, 100)
 
 	return (
 		<SectionShell variant={section.variant} anchorId={section.anchorId}>
 			{section.title ? <h2 className="section-title">{section.title}</h2> : null}
-			{section.intro ? <p>{section.intro}</p> : null}
-			{Object.entries(grouped).map(([category, items]) => (
-				<div key={category} className="mb-8">
-					<h3 className="mb-3 text-xl">{category}</h3>
-					<ul className="m-0 list-disc space-y-2 pl-5">
-						{items.map((item) => {
-							const href = mediaUrl(item.file?.url) || item.externalUrl
-							return (
-								<li key={item.documentId}>
-									{href ? (
-										<a href={href} target="_blank" rel="noreferrer">
-											{item.title}
-										</a>
-									) : (
-										item.title
-									)}
-								</li>
-							)
-						})}
-					</ul>
-				</div>
-			))}
+			{section.intro ? <p className="rcb-download-intro">{section.intro}</p> : null}
+			{downloads.length > 0 ? (
+				<ul className="rcb-downloads">
+					{downloads.map((item) => {
+						const href = mediaUrl(item.file?.url)
+						return (
+							<li key={item.documentId || item.id}>
+								{href ? (
+									<a href={href} target="_blank" rel="noreferrer">
+										{item.title}
+									</a>
+								) : (
+									<span>{item.title}</span>
+								)}
+								{item.description ? (
+									<span className="rcb-download-description">
+										{item.description}
+									</span>
+								) : null}
+							</li>
+						)
+					})}
+				</ul>
+			) : null}
 		</SectionShell>
 	)
 }

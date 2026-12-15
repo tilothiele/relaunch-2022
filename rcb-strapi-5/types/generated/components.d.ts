@@ -103,12 +103,9 @@ export interface SectionsDownloadList extends Struct.ComponentSchema {
     displayName: 'Download List';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
-    category: Schema.Attribute.String;
+    downloads: Schema.Attribute.Relation<'oneToMany', 'api::download.download'>;
     intro: Schema.Attribute.Text;
     title: Schema.Attribute.String;
-    variant: Schema.Attribute.Enumeration<['section-a', 'section-b', 'plain']> &
-      Schema.Attribute.DefaultTo<'plain'>;
   };
 }
 

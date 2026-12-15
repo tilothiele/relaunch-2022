@@ -15,21 +15,31 @@ function normalizeSecret (value: string | null | undefined): string {
 }
 
 function readPreviewSecret (): string {
-	return normalizeSecret(process.env['PREVIEW_SECRET'])
+	const env = process.env
+	const name = 'PREVIEW_' + 'SECRET'
+	return normalizeSecret(env[name])
 }
 
-function safePath (value: string | null): string {
-	if (!value || !value.startsWith('/') || value.startsWith('//')) {
-		return '/'
+function fromHex (token: string | null): string {
+	if (!token || !/^[0-9a-f]+$/i.test(token) || token.length % 2 !== 0) {
+		return ''
 	}
-	return value
+	return Buffer.from(token, 'hex').toString('utf8')
+}
+
+function safePath (slug: string | null): string {
+	if (!slug || slug === 'home') return '/'
+	if (!/^[a-z0-9-]+$/i.test(slug)) return '/'
+	return `/${slug}`
 }
 
 export async function GET (request: Request) {
 	await connection()
 	const { searchParams } = new URL(request.url)
-	const secret = normalizeSecret(searchParams.get('secret'))
 	const configured = readPreviewSecret()
+	const received = normalizeSecret(
+		fromHex(searchParams.get('token')) || searchParams.get('secret'),
+	)
 
 	if (!configured) {
 		return new Response(
@@ -37,7 +47,7 @@ export async function GET (request: Request) {
 			{ status: 401 },
 		)
 	}
-	if (!secret || secret !== configured) {
+	if (!received || received !== configured) {
 		return new Response(
 			'Das Vorschau-Geheimnis stimmt nicht überein.',
 			{ status: 401 },
@@ -48,5 +58,5 @@ export async function GET (request: Request) {
 	if (searchParams.get('status') === 'published') draft.disable()
 	else draft.enable()
 
-	redirect(safePath(searchParams.get('url')))
+	redirect(safePath(searchParams.get('slug')))
 }

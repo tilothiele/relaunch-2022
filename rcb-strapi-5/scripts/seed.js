@@ -73,6 +73,7 @@ async function ensurePublicPermissions (strapi) {
 		'api::download.download.findOne',
 		'api::board-member.board-member.find',
 		'api::board-member.board-member.findOne',
+		'api::site-setting.site-setting.find',
 	]
 
 	const publicRole = await strapi.db.query('plugin::users-permissions.role').findOne({
@@ -522,6 +523,7 @@ async function seedPages (strapi) {
 			{
 				title,
 				slug,
+				...(slug === 'intern' ? { NurIntern: true } : {}),
 				seo: {
 					metaTitle: `${title} | Rednerclub Bergedorf`,
 					metaDescription: teaserFromMarkdown(body, 160),

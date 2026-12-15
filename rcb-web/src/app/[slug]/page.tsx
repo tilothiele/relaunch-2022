@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PreviewBanner } from '@/components/preview-banner'
-import { SectionsRenderer } from '@/components/sections/sections-renderer'
+import { CmsPageView, cmsPageMetadata } from '@/components/cms-page'
 import { getPageBySlug } from '@/lib/strapi'
 
 export const instant = false
@@ -16,11 +15,7 @@ export async function generateMetadata ({ params }: PageProps): Promise<Metadata
 	const { slug } = await params
 	const page = await getPageBySlug(slug)
 	if (!page) return {}
-	return {
-		title: page.seo?.metaTitle || page.title,
-		description: page.seo?.metaDescription,
-		keywords: page.seo?.keywords,
-	}
+	return cmsPageMetadata(page, page.title)
 }
 
 export default async function CmsPage ({ params }: PageProps) {
@@ -30,10 +25,5 @@ export default async function CmsPage ({ params }: PageProps) {
 	const page = await getPageBySlug(slug)
 	if (!page) notFound()
 
-	return (
-		<>
-			<PreviewBanner />
-			<SectionsRenderer sections={page.sections} />
-		</>
-	)
+	return <CmsPageView page={page} path={`/${slug}`} />
 }

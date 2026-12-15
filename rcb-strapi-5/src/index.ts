@@ -1,5 +1,68 @@
 import type { Core } from '@strapi/strapi';
 
+const SITE_SETTING_UID = 'api::site-setting.site-setting' as const;
+
+const INITIAL_MENU = {
+  items: [
+    { href: '/naechster-termin', label: 'Nächster Termin' },
+    { href: '/termine', label: 'Termine' },
+    { href: '/#blog', label: 'Blog' },
+    { href: '/mitglied-werden', label: 'Du möchtest Mitglied werden?' },
+    { href: '/#kontakt', label: 'Kontakt' },
+    { href: '/intern', label: 'Intern' },
+  ],
+};
+
+function hasMenuItems (value: unknown): boolean {
+  if (Array.isArray(value)) return value.length > 0;
+  if (!value || typeof value !== 'object' || !('items' in value)) return false;
+  const items = (value as { items?: unknown }).items;
+  return Array.isArray(items) && items.length > 0;
+}
+
+async function ensureSiteSettingRead (strapi: Core.Strapi) {
+  const publicRole = await strapi.db
+    .query('plugin::users-permissions.role')
+    .findOne({ where: { type: 'public' } });
+  if (!publicRole) return;
+
+  const action = 'api::site-setting.site-setting.find';
+  const existing = await strapi.db
+    .query('plugin::users-permissions.permission')
+    .findOne({ where: { action, role: publicRole.id } });
+  if (existing) return;
+
+  await strapi.db.query('plugin::users-permissions.permission').create({
+    data: { action, role: publicRole.id },
+  });
+}
+
+async function ensureInitialMenu (strapi: Core.Strapi) {
+  const existing = await strapi.documents(SITE_SETTING_UID).findMany({ limit: 1 });
+  const current = existing[0];
+  if (!current) {
+    await strapi.documents(SITE_SETTING_UID).create({
+      data: { Menu: INITIAL_MENU },
+    });
+    return;
+  }
+  if (hasMenuItems(current.Menu)) return;
+  await strapi.documents(SITE_SETTING_UID).update({
+    documentId: current.documentId,
+    data: { Menu: INITIAL_MENU },
+  });
+}
+
+async function ensureSiteSettings (strapi: Core.Strapi) {
+  try {
+    await ensureSiteSettingRead(strapi);
+    await ensureInitialMenu(strapi);
+  } catch (error) {
+    strapi.log.error('SiteSettings konnten nicht initialisiert werden.');
+    strapi.log.error(error);
+  }
+}
+
 const SUPER_ADMIN_CODE = 'strapi-super-admin';
 
 type AdminUser = {
@@ -63,5 +126,6 @@ export default {
 
   async bootstrap ({ strapi }: { strapi: Core.Strapi }) {
     await ensureInitialAdmin(strapi);
+    await ensureSiteSettings(strapi);
   },
 };

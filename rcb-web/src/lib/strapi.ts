@@ -1,8 +1,18 @@
+import { cacheLife } from 'next/cache'
 import { draftMode } from 'next/headers'
 import qs from 'qs'
 
-const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337'
-const STRAPI_PUBLIC_URL = process.env.STRAPI_PUBLIC_URL || STRAPI_URL
+function readEnv (name: string): string {
+	const value = (process.env[name] || '').trim()
+	const quoted = (
+		(value.startsWith('\'') && value.endsWith('\''))
+		|| (value.startsWith('"') && value.endsWith('"'))
+	)
+	return quoted ? value.slice(1, -1).trim() : value
+}
+
+const STRAPI_URL = readEnv('STRAPI_' + 'URL') || 'http://localhost:1337'
+const STRAPI_PUBLIC_URL = readEnv('STRAPI_' + 'PUBLIC_URL') || STRAPI_URL
 
 export function mediaUrl (url?: string | null): string | undefined {
 	if (!url) return undefined
@@ -43,7 +53,12 @@ async function strapiFetch<T> (
 		: ''
 	const url = `${STRAPI_URL}/api${path}${queryString}`
 	const headers: Record<string, string> = {}
-	const token = process.env.STRAPI_API_TOKEN
+	const token = readEnv('STRAPI_' + 'API_TOKEN')
+	if (draft && !token) {
+		throw new Error(
+			'STRAPI_API_TOKEN fehlt auf dem Web-Server. Entwürfe brauchen ein API-Token mit Leserecht.',
+		)
+	}
 	if (draft && token) headers.Authorization = `Bearer ${token}`
 
 	const res = await fetch(url, {
@@ -179,7 +194,7 @@ export type Section =
 			id: number
 			title?: string
 			intro?: string
-			category?: string
+			downloads?: Download[]
 			variant?: string
 			anchorId?: string
 	  }
@@ -189,8 +204,59 @@ export type Page = {
 	documentId: string
 	title: string
 	slug: string
+	NurIntern?: boolean | null
 	seo?: Seo
 	sections?: Section[]
+}
+
+export type MenuItem = {
+	href: string
+	label: string
+}
+
+const FALLBACK_MENU: MenuItem[] = [
+	{ href: '/naechster-termin', label: 'Nächster Termin' },
+	{ href: '/termine', label: 'Termine' },
+	{ href: '/#blog', label: 'Blog' },
+	{ href: '/mitglied-werden', label: 'Du möchtest Mitglied werden?' },
+	{ href: '/#kontakt', label: 'Kontakt' },
+	{ href: '/intern', label: 'Intern' },
+]
+
+function isSafeHref (href: string): boolean {
+	return (
+		href.startsWith('/')
+		|| href.startsWith('#')
+		|| href.startsWith('http://')
+		|| href.startsWith('https://')
+	) && !href.startsWith('//') && !href.includes('\\')
+}
+
+function readMenuItems (value: unknown): MenuItem[] | null {
+	const source = Array.isArray(value)
+		? value
+		: (
+			value
+			&& typeof value === 'object'
+			&& 'items' in value
+			&& Array.isArray(value.items)
+		)
+			? value.items
+			: null
+	if (!source) return null
+
+	const items: MenuItem[] = []
+	for (const entry of source) {
+		if (!entry || typeof entry !== 'object') continue
+		const href = 'href' in entry ? entry.href : undefined
+		const label = 'label' in entry ? entry.label : undefined
+		if (typeof href !== 'string' || typeof label !== 'string') continue
+		const cleanHref = href.trim()
+		const cleanLabel = label.trim()
+		if (!cleanHref || !cleanLabel || !isSafeHref(cleanHref)) continue
+		items.push({ href: cleanHref, label: cleanLabel })
+	}
+	return items.length ? items : null
 }
 
 export type Article = {
@@ -234,11 +300,8 @@ export type Download = {
 	id: number
 	documentId: string
 	title: string
-	slug: string
-	description?: string
-	category: string
+	description?: string | null
 	file?: StrapiMedia
-	externalUrl?: string
 	ord: number
 }
 
@@ -259,7 +322,11 @@ const pagePopulate = {
 			'sections.board-grid': true,
 			'sections.brand-footer': true,
 			'sections.rich-text': true,
-			'sections.download-list': true,
+			'sections.download-list': {
+				populate: {
+					downloads: { populate: { file: true } },
+				},
+			},
 		},
 	},
 }
@@ -277,6 +344,60 @@ export async function getPageBySlug (slug: string): Promise<Page | null> {
 		isEnabled,
 	)
 	return res.data[0] || null
+}
+
+export async function getSiteMenu (): Promise<MenuItem[]> {
+	'use cache'
+	cacheLife('minutes')
+	try {
+		const res = await strapiFetch<{ data?: { Menu?: unknown } | null }>(
+			'/site-setting',
+			{ fields: ['Menu'] },
+		)
+		return readMenuItems(res.data?.Menu) ?? FALLBACK_MENU
+	} catch {
+		return FALLBACK_MENU
+	}
+}
+
+export type InternLoginResult =
+	| { ok: true; token: string }
+	| { ok: false; reason: 'invalid' | 'unavailable' }
+
+export async function loginInternPassword (
+	password: string,
+): Promise<InternLoginResult> {
+	try {
+		const res = await fetch(`${STRAPI_URL}/api/site-setting/login`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ password }),
+			cache: 'no-store',
+		})
+		if (res.status === 401) return { ok: false, reason: 'invalid' }
+		if (!res.ok) return { ok: false, reason: 'unavailable' }
+		const data = (await res.json()) as { token?: unknown }
+		if (typeof data.token !== 'string' || !data.token) {
+			return { ok: false, reason: 'unavailable' }
+		}
+		return { ok: true, token: data.token }
+	} catch {
+		return { ok: false, reason: 'unavailable' }
+	}
+}
+
+export async function verifyInternSession (token: string): Promise<boolean> {
+	try {
+		const res = await fetch(`${STRAPI_URL}/api/site-setting/session`, {
+			headers: { 'X-Intern-Session': token },
+			cache: 'no-store',
+		})
+		if (!res.ok) return false
+		const data = (await res.json()) as { ok?: unknown }
+		return data.ok === true
+	} catch {
+		return false
+	}
 }
 
 export async function getArticles (options?: {
@@ -347,12 +468,3 @@ export async function getBoardMembers (): Promise<BoardMember[]> {
 	return res.data
 }
 
-export async function getDownloads (category?: string): Promise<Download[]> {
-	const res = await strapiFetch<StrapiListResponse<Download>>('/downloads', {
-		filters: category ? { category: { $eq: category } } : undefined,
-		sort: ['ord:asc'],
-		pagination: { pageSize: 100 },
-		populate: { file: true },
-	})
-	return res.data
-}

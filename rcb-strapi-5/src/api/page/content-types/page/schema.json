@@ -21,6 +21,10 @@
       "targetField": "title",
       "required": true
     },
+    "NurIntern": {
+      "type": "boolean",
+      "default": false
+    },
     "seo": {
       "type": "component",
       "repeatable": false,

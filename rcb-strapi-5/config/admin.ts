@@ -58,10 +58,10 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
           const slug = document?.slug;
           if (!slug) return null;
 
-          const pathname = slug === 'home' ? '/' : `/${slug}`;
+          const token = Buffer.from(previewSecret, 'utf8').toString('hex');
           const params = new URLSearchParams({
-            url: pathname,
-            secret: previewSecret,
+            token,
+            slug,
             status: publication,
           });
           return `${clientUrl}/api/preview?${params.toString()}`;

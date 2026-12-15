@@ -12,16 +12,10 @@
     "intro": {
       "type": "text"
     },
-    "category": {
-      "type": "string"
-    },
-    "variant": {
-      "type": "enumeration",
-      "enum": ["section-a", "section-b", "plain"],
-      "default": "plain"
-    },
-    "anchorId": {
-      "type": "string"
+    "downloads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::download.download"
     }
   }
 }
