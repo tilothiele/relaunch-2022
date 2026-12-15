@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { verifyAltchaPayload } from '@/lib/altcha'
+import { sendContactMail } from '@/lib/mailer'
 
 export const instant = false
 
@@ -58,6 +59,23 @@ export async function POST (req: Request) {
 				null,
 		}),
 	)
+
+	try {
+		const result = await sendContactMail({ name, email, message })
+		if (result === 'not-configured') {
+			console.warn(
+				'[contact-mail] SMTP nicht konfiguriert – die Nachricht wurde nur geloggt.',
+			)
+		}
+	} catch (error) {
+		console.error('[contact-mail] Versand fehlgeschlagen:', error)
+		return NextResponse.json(
+			{
+				error: 'Die Nachricht konnte nicht gesendet werden. Bitte später erneut versuchen.',
+			},
+			{ status: 502 },
+		)
+	}
 
 	return NextResponse.json({ ok: true })
 }

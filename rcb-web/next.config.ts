@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
 	output: 'standalone',
 	cacheComponents: true,
-	serverExternalPackages: ['altcha-lib'],
+	serverExternalPackages: ['altcha-lib', 'nodemailer'],
 	partialPrefetching: true,
 	turbopack: {
 		rules: {
